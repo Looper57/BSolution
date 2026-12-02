@@ -6,7 +6,7 @@ test('localized core titles name the brand once and employer snippets remain con
     const response=await request.get(path)
     expect(response.status()).toBe(200)
     const html=await response.text()
-    const title=html.match(/<title>(.*?)<\/title>/s)?.[1]??''
+    const title=html.match(/<title>([\s\S]*?)<\/title>/)?.[1]??''
     expect(title.match(/B Solution/g)).toHaveLength(1)
     expect(html).toContain(`href="https://www.bsolution.eu${path}"`)
   }
