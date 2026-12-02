@@ -45,7 +45,7 @@ export function opportunityMessageContext(profile: string, area: string) {
 export const opportunityCopy = {
   en: {
     title: 'Prague: Partners, Senior Lawyers and Legal Teams',
-    description: 'Explore joining a larger international law firm in Prague. Partners, senior lawyers, legal teams and boutique firms: request a confidential conversation with B Solution.',
+    description: 'Join a larger international law firm in Prague. Partners, senior lawyers, legal teams and boutique firms: speak confidentially with B Solution.',
     eyebrow: 'Prague · International law firm', headline: 'Your legal practice. An international future.',
     intro: 'Are you a partner or senior lawyer? Do you lead a legal team or a boutique law firm in Prague and see your future as part of a larger international law firm?',
     brief: 'B Solution is looking to speak with individuals, teams and smaller firms interested in exploring that opportunity.',

@@ -10,6 +10,12 @@ test('localized core titles name the brand once and employer snippets remain con
     expect(title.match(/B Solution/g)).toHaveLength(1)
     expect(html).toContain(`href="https://www.bsolution.eu${path}"`)
   }
+  for (const path of ['/prague-law-firm-opportunity', '/cs/prague-law-firm-opportunity']) {
+    const html = await (await request.get(path)).text()
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
+    expect(description.length).toBeGreaterThan(50)
+    expect(description.length).toBeLessThanOrEqual(160)
+  }
   for (const slug of dachSlugs) for (const locale of ['en','de'] as const) {
     const response=await request.get(dachHref(slug,locale))
     expect(response.status()).toBe(200)
