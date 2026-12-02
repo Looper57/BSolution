@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { discoverySources, discoverySource as parseDiscoverySource, discoveryCopy, type DiscoverySource } from '@/lib/enquiry-discovery'
 import { contactFormPage } from '@/lib/contact-form-context'
@@ -81,9 +81,11 @@ export const contactUiCopy = {
   },
 } as const
 
-export function ContactForm({ heading, initialType = '' }: {
+export function ContactForm({ heading, initialType = '', messageContext, children }: {
   heading?: string
   initialType?: '' | 'hiring' | 'candidate' | 'other'
+  messageContext?: string
+  children?: ReactNode
 } = {}) {
   const { language, t } = useLanguage()
   const copy = contactUiCopy[language]
@@ -180,6 +182,7 @@ export function ContactForm({ heading, initialType = '' }: {
         headers: createContactRequestHeaders(),
         body: JSON.stringify({
           ...formData,
+          message: messageContext ? `${messageContext}\n\n${formData.message}` : formData.message,
           formPage,
           serviceInterest,
           recruitmentPage: recruitmentContext,
@@ -351,12 +354,13 @@ export function ContactForm({ heading, initialType = '' }: {
             </Select>
           </div>
           
+          {children}
           <div className="space-y-2">
             <Label htmlFor="message" className="text-charcoal">
               {t('contact.form.message')} *
             </Label>
             <Textarea
-              maxLength={10000}
+              maxLength={10000 - (messageContext ? messageContext.length + 2 : 0)}
               id="message"
               name="message"
               required

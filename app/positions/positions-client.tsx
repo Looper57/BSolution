@@ -6,6 +6,7 @@ import { MapPin, Building2, ChevronRight, Filter } from 'lucide-react'
 import { LanguageProvider, useLanguage } from '@/lib/language-context'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { PragueOpportunityTeaser } from '@/components/prague-opportunity'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { getAllJobs, type Job } from '@/lib/jobs-data'
@@ -374,11 +375,13 @@ function OpenPositionsSection({ positions }: { positions: LivePosition[] }) {
 }
 
 function PositionsPage({ livePositions }: { livePositions: LivePosition[] }) {
+  const { language } = useLanguage()
   return (
     <>
       <Header />
       <main>
         <PageHeader />
+        <PragueOpportunityTeaser locale={language} />
         <OpenPositionsSection positions={livePositions} />
         <PositionsListSection />
         <ConfidentialSection />

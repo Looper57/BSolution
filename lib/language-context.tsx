@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { inHouseRecruitmentHref, inHouseRecruitmentPath, isEnglishOnlyStaticPage, legalPath } from '@/lib/routes'
 import { enquiryServiceFromHash, recruitmentPageFromHash, serviceEnquiryHref } from '@/lib/service-enquiry'
 import { localeFromPathname } from '@/lib/i18n/config'
+import { pragueOpportunityHref, pragueOpportunityPath } from '@/lib/prague-law-firm-opportunity'
 
 type Language = 'en' | 'cs' | 'de' | 'pl'
 
@@ -767,6 +768,7 @@ const basePath = segments.length ? `/${segments.join('/')}` : '/'
 const nextPath = basePath === '/privacy' || basePath === '/cookies'
   ? legalPath(nextLanguage, basePath)
   : basePath === inHouseRecruitmentPath ? inHouseRecruitmentHref(nextLanguage)
+  : basePath === pragueOpportunityPath ? pragueOpportunityHref(nextLanguage)
   : isEnglishOnlyStaticPage(basePath) ? basePath
   : nextLanguage === 'en' ? basePath : `/${nextLanguage}${basePath === '/' ? '' : basePath}`
 const selectedService = basePath === '/contact' ? enquiryServiceFromHash(window.location.hash) : undefined
