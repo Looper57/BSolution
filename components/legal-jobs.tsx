@@ -3,9 +3,9 @@ import { ArrowRight, ExternalLink, MapPin } from 'lucide-react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { LanguageProvider } from '@/lib/language-context'
-import { localizedPath, type Locale } from '@/lib/i18n/config'
+import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n/config'
 import { COPY, ROLE_LABEL, countryName, legalJobPath, legalJobsCountryPath, legalJobsPath, place, type LegalJob } from '@/lib/legal-jobs'
-import { serializeJsonLd } from '@/lib/structured-data'
+import { buildCollectionPageSchema, serializeJsonLd } from '@/lib/structured-data'
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -52,6 +52,7 @@ export function LegalJobsListing({ locale, jobs, country }: { locale: Locale; jo
   return (
     <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(question, answer)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildCollectionPageSchema({ name: name ? copy.countryTitle(name) : copy.title, description: answer, url: absoluteUrl(locale, country ? legalJobsCountryPath(country) : legalJobsPath), locale }, shown.map(job => ({ name: job.title, url: absoluteUrl(locale, legalJobPath(job)) })))) }} />
       <section className="bg-navy pt-32 pb-16 lg:pt-40">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="eyebrow">B Solution</p>
@@ -95,7 +96,7 @@ export function LegalJobsListing({ locale, jobs, country }: { locale: Locale; jo
 }
 
 /** One external advert: facts, our summary, the notice and the link to the original. No JobPosting schema. */
-export function LegalJobDetail({ locale, job }: { locale: Locale; job: LegalJob }) {
+export function LegalJobDetail({ locale, job, relatedJobs = [] }: { locale: Locale; job: LegalJob; relatedJobs?: LegalJob[] }) {
   const copy = COPY[locale]
   const listed = new Date(job.postedAt ?? job.firstSeenAt).toLocaleDateString(locale === 'en' ? 'en-GB' : locale)
   return (
@@ -114,6 +115,10 @@ export function LegalJobDetail({ locale, job }: { locale: Locale; job: LegalJob 
           <p className="mt-8 text-lg leading-relaxed">{job.summary}</p>
           {job.practiceAreas.length ? <p className="mt-6 text-sm"><strong>{copy.areas}:</strong> {job.practiceAreas.join(', ')}</p> : null}
           {job.languages.length ? <p className="mt-2 text-sm"><strong>{copy.languages}:</strong> {job.languages.map((l) => l.toUpperCase()).join(', ')}</p> : null}
+          {relatedJobs.length > 0 ? <nav className="mt-10 border-t border-border pt-6" aria-label={{ en: 'More open legal positions', cs: 'Další otevřené právnické pozice', de: 'Weitere offene juristische Stellen', pl: 'Inne otwarte stanowiska prawnicze' }[locale]}>
+            <h2 className="text-xl">{{ en: 'More open legal positions', cs: 'Další otevřené právnické pozice', de: 'Weitere offene juristische Stellen', pl: 'Inne otwarte stanowiska prawnicze' }[locale]}</h2>
+            <ul className="mt-4 space-y-3">{relatedJobs.map(item => <li key={item.id}><Link className="inline-block py-2 text-gold underline underline-offset-4" href={localizedPath(locale, legalJobPath(item))}>{item.title}{item.city ? ` – ${item.city}` : ''}</Link></li>)}</ul>
+          </nav> : null}
           <a href={job.sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="mt-10 inline-flex h-14 items-center gap-2 bg-gold px-10 font-semibold text-navy hover:bg-gold-dark">
             {copy.viewOriginal}<ExternalLink className="size-4" />
           </a>

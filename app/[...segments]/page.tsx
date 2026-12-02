@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { mandateSearchDescription } from '@/lib/mandate-discovery'
 import { notFound } from 'next/navigation'
 import AboutPage from '@/app/about/page'
 import ClientsPage from '@/app/clients/page'
@@ -66,7 +67,7 @@ function parseSegments(segments: string[]) {
 function socialMetadata(locale: Locale, path: string, title: string, description: string): Metadata {
   const url = absoluteUrl(locale, path)
   return {
-    title, description, alternates: buildAlternates(locale, path),
+    title: title.includes('B Solution') ? { absolute: title } : title, description, alternates: buildAlternates(locale, path),
     openGraph: { title, description, url, siteName: 'B Solution', type: 'website', locale: ogLocales[locale], images: [{ url: `${SITE_URL}/images/og-image.jpg`, width: 1200, height: 630, alt: `${title} — B Solution` }] },
     twitter: { card: 'summary_large_image', title, description, images: [`${SITE_URL}/images/og-image.jpg`] },
   }
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }: { params: Promise<{ segments:
     const job = getJobBySlug(path[1])
     if (!job) return NOT_FOUND_METADATA
     const title = locale === 'cs' ? job.titleCs : job.title
-    const description = locale === 'cs' ? job.shortDescriptionCs : job.shortDescription
+    const description = mandateSearchDescription(job, locale)
     const jobPath = `/positions/${job.slug}`
     const metadata = socialMetadata(locale, jobPath, `${title} - ${locale === 'cs' ? job.locationCs : job.location}`, description)
     metadata.alternates = positionAlternates(locale, jobPath)

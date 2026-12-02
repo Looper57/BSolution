@@ -6,7 +6,8 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { LanguageProvider } from '@/lib/language-context'
 import { UI } from '@/lib/i18n/ui'
-import { localizedPath, type Locale } from '@/lib/i18n/config'
+import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n/config'
+import { buildCollectionPageSchema, serializeJsonLd } from '@/lib/structured-data'
 import type { Entity, EntityKind } from '@/lib/content/types'
 
 const hubCopy: Record<Locale, Record<EntityKind, { title: string; intro: string }>> = {
@@ -44,13 +45,14 @@ const hubCopy: Record<Locale, Record<EntityKind, { title: string; intro: string 
   },
 }
 
-export function AuthorityHub({ locale, kind, entities, supplement }: { locale: Locale; kind: EntityKind; path: string; entities: Entity[]; supplement?: React.ReactNode }) {
+export function AuthorityHub({ locale, kind, path, entities, supplement }: { locale: Locale; kind: EntityKind; path: string; entities: Entity[]; supplement?: React.ReactNode }) {
   const copy = hubCopy[locale][kind]
   const ui = UI[locale]
   return (
     <LanguageProvider>
       <Header />
       <main id="main-content">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildCollectionPageSchema({ name: copy.title, description: copy.intro, url: absoluteUrl(locale, path), locale }, entities.map(entity => ({ name: entity.content[locale].title, url: absoluteUrl(locale, entity.basePath) })))) }} />
         <section className="bg-navy pt-32 pb-20 lg:pt-40 lg:pb-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <p className="eyebrow">B Solution</p>

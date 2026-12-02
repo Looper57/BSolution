@@ -6,6 +6,8 @@ import {
   buildFaqPageSchema,
   buildServiceSchema,
   buildWebPageSchema,
+  buildCollectionPageSchema,
+  organizationSchema,
   globalStructuredData,
   serializeJsonLd,
 } from '@/lib/structured-data'
@@ -54,6 +56,7 @@ describe('structured data', () => {
     expect(service).toMatchObject({
       '@id': STRUCTURED_DATA_IDS.professionalService,
       parentOrganization: { '@id': STRUCTURED_DATA_IDS.organization },
+      address: organizationSchema.address,
       knowsAbout: expect.arrayContaining([
         'Executive Search',
         'Legal Executive Search',
@@ -90,6 +93,15 @@ describe('structured data', () => {
     const input = { name: 'Unternehmensjuristen in Österreich finden', description: 'Recruitment for employers.', url: 'https://www.bsolution.eu/de/hire-in-house-counsel-austria', locale: 'de' as const }
     expect(buildWebPageSchema(input)).toMatchObject({ inLanguage: 'de' })
     expect(buildServiceSchema(input)).not.toHaveProperty('inLanguage')
+  })
+
+  it('describes a collection using exactly the visible linked items, without pretending it is an article', () => {
+    const items=[{name:'An example',url:'https://www.bsolution.eu/case-studies/example'}]
+    const schema=buildCollectionPageSchema({name:'Case studies',description:'Selected examples',url:'https://www.bsolution.eu/pl/case-studies',locale:'pl'},items)
+    expect(schema['@type']).toBe('CollectionPage')
+    expect(schema.inLanguage).toBe('pl')
+    expect(schema.mainEntity.numberOfItems).toBe(1)
+    expect(schema.mainEntity.itemListElement).toEqual([{ '@type':'ListItem',position:1,...items[0] }])
   })
 
   it('builds FAQPage only from supplied visible FAQ content', () => {

@@ -121,7 +121,7 @@ export const COPY: Record<Locale, {
     title: 'Volné právnické pozice v Evropě a SAE',
     countryTitle: (c) => `Volné právnické pozice – ${c}`,
     metaDescription: 'Volné pozice pro advokáty, podnikové právníky, general counsel a compliance v Evropě a SAE, denně aktualizované z kariérních stránek zaměstnavatelů.',
-    countryMeta: (c) => `Volné pozice pro advokáty a podnikové právníky – ${c}. Denně aktualizováno z kariérních stránek zaměstnavatelů, s odkazem na každý původní inzerát.`,
+    countryMeta: (c) => `Právnické pozice – ${c}. Aktuální nabídky z kariérních stránek zaměstnavatelů s přímým odkazem na původní inzerát.`,
     question: 'Kde najdu volné pozice pro advokáty a podnikové právníky?',
     answer: 'Tady: každý den sbíráme volné právnické pozice, které zaměstnavatelé zveřejňují na svých kariérních stránkách v Evropě a SAE, ke každé přidáme krátké shrnutí a odkaz na původní inzerát, kde se hlásíte přímo.',
     countryQuestion: (c) => `Jaké právnické pozice jsou teď volné – ${c}?`,
@@ -147,7 +147,7 @@ export const COPY: Record<Locale, {
     title: 'Offene Stellen für Juristen in Europa und den VAE',
     countryTitle: (c) => `Offene Stellen für Juristen – ${c}`,
     metaDescription: 'Offene Stellen für Rechtsanwälte, Syndikusanwälte, General Counsel und Compliance in Europa und den VAE, täglich aus den Karriereseiten der Arbeitgeber.',
-    countryMeta: (c) => `Offene Stellen für Rechtsanwälte und Unternehmensjuristen – ${c}. Täglich aus den Karriereseiten der Arbeitgeber, mit Link zur Originalanzeige.`,
+    countryMeta: (c) => `Juristische Stellen – ${c}. Aktuelle Angebote der Arbeitgeber für Rechtsanwälte und Unternehmensjuristen mit Link zur Originalanzeige.`,
     question: 'Wo finde ich offene Stellen für Rechtsanwälte und Unternehmensjuristen?',
     answer: 'Hier: Täglich sammeln wir offene Stellen für Juristen, die Arbeitgeber auf ihren eigenen Karriereseiten in Europa und den VAE veröffentlichen, fassen jede zusammen und verlinken die Originalanzeige, bei der Sie sich direkt bewerben.',
     countryQuestion: (c) => `Welche Stellen für Juristen sind derzeit offen – ${c}?`,
@@ -195,4 +195,15 @@ export const COPY: Record<Locale, {
     back: 'Wszystkie oferty dla prawników',
     positionsLink: 'Nasze własne mandaty',
   },
+}
+
+/** Other open roles in the same category, in a stable rotation so every
+ * advert can be reached from a peer as well as a listing. */
+export function relatedLegalJobs(job: LegalJob, jobs: readonly LegalJob[]): LegalJob[] {
+  const open = jobs.filter(item => item.status === 'open')
+  const sameRole = open.filter(item => item.role === job.role)
+  const group = sameRole.length > 1 ? sameRole : open
+  const index = group.findIndex(item => item.id === job.id)
+  if (index < 0 || job.status !== 'open') return []
+  return Array.from({ length: Math.min(2, group.length - 1) }, (_, offset) => group[(index + offset + 1) % group.length])
 }

@@ -27,6 +27,7 @@ function OpportunityContent({ locale }: { locale: OpportunityLocale }) {
           <p className="mt-5 max-w-2xl leading-relaxed text-white/80">{copy.brief}</p>
           <a href="#contact-form" className="mt-8 inline-block bg-gold px-6 py-4 font-semibold text-navy hover:bg-gold-light">{copy.cta}</a>
           <p className="mt-6"><Link href={localizedPath(locale, '/positions')} className="text-sm underline underline-offset-4">← {copy.back}</Link></p>
+          <p className="mt-4"><Link href={pragueOpportunityHref(locale === 'cs' ? 'en' : 'cs')} lang={locale === 'cs' ? 'en' : 'cs'} className="text-sm underline underline-offset-4">{locale === 'cs' ? 'Read this opportunity in English' : 'Číst tuto příležitost česky'} →</Link></p>
         </div>
       </section>
       <section className="bg-cream px-6 py-16 lg:px-16">

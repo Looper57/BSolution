@@ -7,6 +7,7 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import type { Job } from '@/lib/jobs-data'
+import { relatedMandates } from '@/lib/mandate-discovery'
 import { localizedPath } from '@/lib/i18n/config'
 import { APPLICATIONS_ENABLED } from '@/lib/candidate-consent'
 import { ApplyForm } from '@/app/positions/open/[slug]/apply-form'
@@ -199,6 +200,15 @@ function JobDetailContent({ job }: { job: Job }) {
           </div>
         </section>
         
+        <section className="bg-white px-8 py-16 lg:px-20" aria-labelledby="related-mandates-heading">
+          <div className="mx-auto max-w-[1280px]">
+            <h2 id="related-mandates-heading" className="font-serif text-2xl text-navy">{language === 'cs' ? 'Podobné ukázky mandátů' : 'Related example mandates'}</h2>
+            <p className="mt-4 text-charcoal/70">{language === 'cs' ? 'Příklady typu pozic, které obsazujeme; tyto ukázky nejsou právě otevřené.' : 'Examples of the types of roles we fill; these examples are not currently open.'}</p>
+            <ul className="mt-6 grid gap-5 md:grid-cols-2">{relatedMandates(job).map(item => <li key={item.slug}>
+              <Link className="inline-block py-3 text-navy underline underline-offset-4" href={localizedPath(language, `/positions/${item.slug}`)}>{language === 'cs' ? `${item.titleCs} – ${item.locationCs}` : `${item.title} – ${item.location}`}</Link>
+            </li>)}</ul>
+          </div>
+        </section>
         {/* Other Opportunities */}
         <section className="bg-cream py-24 lg:py-32">
           <div className="max-w-[1440px] mx-auto px-8 lg:px-20 text-center">
