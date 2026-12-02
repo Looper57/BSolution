@@ -1,3 +1,4 @@
+import { contentDateMetadata } from '@/lib/content-dates'
 import type { Metadata } from 'next'
 import { legalJobSearchTitle } from '@/lib/legal-job-search-title'
 import { absoluteUrl, buildAlternates, SITE_URL, type Locale } from '@/lib/i18n/config'
@@ -10,7 +11,7 @@ const ogLocales: Record<Locale, string> = { en: 'en_GB', cs: 'cs_CZ', de: 'de_DE
 function social(locale: Locale, path: string, title: string, description: string, alternates: Metadata['alternates']): Metadata {
   const url = absoluteUrl(locale, path)
   return {
-    title, description, alternates,
+    title, description, alternates, ...contentDateMetadata(url),
     openGraph: { title, description, url, siteName: 'B Solution', type: 'website', locale: ogLocales[locale], images: [{ url: `${SITE_URL}/images/og-image.jpg`, width: 1200, height: 630, alt: `${title} — B Solution` }] },
   }
 }

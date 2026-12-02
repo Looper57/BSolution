@@ -1,3 +1,4 @@
+import { contentDateMetadata } from '@/lib/content-dates'
 import type { Metadata } from 'next'
 import { PositionsPageContent } from './positions-client'
 import { getLivePositions } from '@/lib/live-positions'
@@ -13,6 +14,7 @@ export const revalidate = 0
 // full hreflang cluster as if the 404 URL were a real member of it
 // (2026-08-22 Ahrefs audit).
 export const metadata: Metadata = {
+  ...contentDateMetadata('/positions'),
   alternates: {
     canonical: 'https://www.bsolution.eu/positions',
     languages: {

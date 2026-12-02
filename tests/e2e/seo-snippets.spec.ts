@@ -43,3 +43,13 @@ test('shared professional service includes its verified address and listings ide
   await expect(page).toHaveURL(/\/cs\/positions\/[^/]+$/)
   await expect(page.getByRole('heading',{level:1})).toBeVisible()
 })
+
+
+test('changed role pages and the real case study expose stable source revision dates', async ({ request }) => {
+  for (const path of ['/de', '/positions', '/cs/positions/general-counsel-prague']) {
+    const html = await (await request.get(path)).text()
+    expect(html).toContain('name="article:modified_time" content="2026-12-02"')
+  }
+  const html = await (await request.get('/case-studies/general-counsel-fintech')).text()
+  expect(html).toContain('"dateModified":"2026-08-22"')
+})

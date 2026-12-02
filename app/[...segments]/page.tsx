@@ -1,3 +1,4 @@
+import { contentDateMetadata } from '@/lib/content-dates'
 import type { Metadata } from 'next'
 import { mandateSearchDescription } from '@/lib/mandate-discovery'
 import { notFound } from 'next/navigation'
@@ -67,7 +68,7 @@ function parseSegments(segments: string[]) {
 function socialMetadata(locale: Locale, path: string, title: string, description: string): Metadata {
   const url = absoluteUrl(locale, path)
   return {
-    title: title.includes('B Solution') ? { absolute: title } : title, description, alternates: buildAlternates(locale, path),
+    title: title.includes('B Solution') ? { absolute: title } : title, description, alternates: buildAlternates(locale, path), ...contentDateMetadata(url),
     openGraph: { title, description, url, siteName: 'B Solution', type: 'website', locale: ogLocales[locale], images: [{ url: `${SITE_URL}/images/og-image.jpg`, width: 1200, height: 630, alt: `${title} — B Solution` }] },
     twitter: { card: 'summary_large_image', title, description, images: [`${SITE_URL}/images/og-image.jpg`] },
   }

@@ -1,7 +1,9 @@
+import { contentDateMetadata } from '@/lib/content-dates'
 import { HomepageDE } from '@/components/homepage-de'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  ...contentDateMetadata('/de'),
   title: { absolute: 'Juristische Personalberatung & Executive Search | B Solution' },
   description: 'General Counsel, Head of Legal und Partner für Unternehmen und Kanzleien finden. Vertrauliche juristische Personalsuche in Europa mit B Solution.',
   alternates: {

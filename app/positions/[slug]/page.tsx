@@ -1,3 +1,4 @@
+import { contentDateMetadata } from '@/lib/content-dates'
 import { notFound } from 'next/navigation'
 import { mandateSearchDescription } from '@/lib/mandate-discovery'
 import type { Metadata } from 'next'
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   
   return {
+    ...contentDateMetadata(`/positions/${resolvedParams.slug}`),
     title: `${job.title} - ${job.location}`,
     description: mandateSearchDescription(job, 'en'),
     alternates: {
