@@ -18,7 +18,7 @@ describe('sitemap', () => {
   it('contains only unique canonical URLs', () => {
     // 134 + the external legal-jobs listing in four locales (M13.3, 2026-10-29).
     // + the available-lawyers listing in four locales (pilot 2026-11-03).
-    expect(urls).toHaveLength(145)
+    expect(urls).toHaveLength(153)
     expect(new Set(urls).size).toBe(urls.length)
   })
 
@@ -81,26 +81,20 @@ describe('employer discovery independent of external feeds', () => {
       expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
       // Only genuinely updated employer pages carry review dates;
       // unchanged pages do not acquire a generated "today" timestamp.
-      expect(employers.filter(entry => entry.lastModified).map(entry => entry.url).sort()).toEqual([
+      expect(employers.filter(entry => entry.lastModified && entry.lastModified !== '2026-12-02').map(entry => entry.url).sort()).toEqual([
         'https://www.bsolution.eu',
         'https://www.bsolution.eu/clients',
         'https://www.bsolution.eu/cs/clients',
         'https://www.bsolution.eu/cs/locations/united-kingdom',
         'https://www.bsolution.eu/cs/practice-areas/general-counsel',
         'https://www.bsolution.eu/cs/services/legal-executive-search',
-        'https://www.bsolution.eu/de',
         'https://www.bsolution.eu/de/clients',
-        'https://www.bsolution.eu/de/hire-in-house-counsel',
         'https://www.bsolution.eu/de/locations/united-kingdom',
         'https://www.bsolution.eu/de/practice-areas/general-counsel',
         'https://www.bsolution.eu/de/services/legal-executive-search',
         'https://www.bsolution.eu/for-companies',
-        'https://www.bsolution.eu/hire-in-house-counsel',
         'https://www.bsolution.eu/hire-legal-leader',
-        'https://www.bsolution.eu/law-firm-recruitment',
         'https://www.bsolution.eu/legal-recruitment-dubai',
-        'https://www.bsolution.eu/legal-recruitment-europe',
-        'https://www.bsolution.eu/legal-recruitment-germany',
         'https://www.bsolution.eu/locations/united-kingdom',
         'https://www.bsolution.eu/pl/clients',
         'https://www.bsolution.eu/pl/locations/united-kingdom',
@@ -110,20 +104,18 @@ describe('employer discovery independent of external feeds', () => {
         'https://www.bsolution.eu/practice-areas/general-counsel',
         'https://www.bsolution.eu/services/legal-executive-search',
       ])
-      expect(xml.match(/<lastmod>2026-11-13<\/lastmod>/g)).toHaveLength(17)
+      expect(xml.match(/<lastmod>2026-11-13<\/lastmod>/g)).toHaveLength(14)
       expect(employers.filter(entry => entry.lastModified === '2026-11-14').map(entry => entry.url).sort()).toEqual([
         'https://www.bsolution.eu/cs/practice-areas/general-counsel',
-        'https://www.bsolution.eu/de',
         'https://www.bsolution.eu/de/clients',
-        'https://www.bsolution.eu/de/hire-in-house-counsel',
         'https://www.bsolution.eu/de/practice-areas/general-counsel',
         'https://www.bsolution.eu/for-companies',
-        'https://www.bsolution.eu/hire-in-house-counsel',
         'https://www.bsolution.eu/hire-legal-leader',
         'https://www.bsolution.eu/pl/practice-areas/general-counsel',
         'https://www.bsolution.eu/practice-areas/general-counsel',
       ])
-      expect(xml.match(/<lastmod>2026-11-14<\/lastmod>/g)).toHaveLength(10)
+      expect(xml.match(/<lastmod>2026-11-14<\/lastmod>/g)).toHaveLength(7)
+      expect(employers.filter(entry => entry.lastModified === '2026-12-02')).toHaveLength(14)
       expect(xml).not.toContain('<lastmod>2026-11-12</lastmod>')
       expect(fetch).not.toHaveBeenCalled()
       // An unavailable publication feed must not silently publish a new

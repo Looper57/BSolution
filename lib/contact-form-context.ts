@@ -3,6 +3,11 @@
 // visitor identifier or first-touch/organic attribution.
 export const contactFormPages = [
   '/de', '/pl', '/cs',
+  '/hire-in-house-counsel-germany', '/de/hire-in-house-counsel-germany',
+  '/hire-in-house-counsel-austria', '/de/hire-in-house-counsel-austria',
+  '/law-firm-recruitment-germany', '/de/law-firm-recruitment-germany',
+  '/law-firm-recruitment-austria', '/de/law-firm-recruitment-austria',
+
   '/contact', '/de/contact', '/pl/contact', '/cs/contact',
   '/hire-in-house-counsel', '/law-firm-recruitment',
   '/legal-recruitment-europe', '/legal-recruitment-germany',

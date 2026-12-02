@@ -1,5 +1,6 @@
 "use client"
 
+import { DachEmployerLinks } from '@/components/dach-employer-links'
 import Link from 'next/link'
 import { ContactForm } from '@/components/contact-form'
 import { ArrowRight } from 'lucide-react'
@@ -157,6 +158,7 @@ function LegalRecruitmentGermanyPage() {
         <InternationalEmployerBrief market="germany" />
         <SectorsSection />
         <CTASection />
+      <DachEmployerLinks />
       </main>
       <Footer />
     </>

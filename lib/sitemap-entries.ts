@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { dachSlugs } from '@/lib/dach-employers'
 import { sitemapDate } from '@/lib/sitemap-date'
 import { publishedEditorialDates } from '@/lib/editorial/registry'
 import { jobsData } from '@/lib/jobs-data'
@@ -36,22 +37,22 @@ const productionGatedBasePaths = new Set(productionAuthorityPages.map((page) => 
 // generation time as a modification date for unchanged pages.
 const employerContentUpdates: Readonly<Record<string, string>> = {
   '/': '2026-11-13',
-  '/de': '2026-11-14',
+  '/de': '2026-12-02',
   '/clients': '2026-11-13',
   '/cs/clients': '2026-11-13',
   '/de/clients': '2026-11-14',
   '/pl/clients': '2026-11-13',
   '/for-companies': '2026-11-14',
   '/hire-legal-leader': '2026-11-14',
-  '/law-firm-recruitment': '2026-11-13',
-  '/hire-in-house-counsel': '2026-11-14',
-  '/de/hire-in-house-counsel': '2026-11-14',
-  '/legal-recruitment-europe': '2026-11-13',
+  '/law-firm-recruitment': '2026-12-02',
+  '/hire-in-house-counsel': '2026-12-02',
+  '/de/hire-in-house-counsel': '2026-12-02',
+  '/legal-recruitment-europe': '2026-12-02',
   '/locations/united-kingdom': '2026-11-13',
   '/cs/locations/united-kingdom': '2026-11-13',
   '/de/locations/united-kingdom': '2026-11-13',
   '/pl/locations/united-kingdom': '2026-11-13',
-  '/legal-recruitment-germany': '2026-11-13',
+  '/legal-recruitment-germany': '2026-12-02',
   '/legal-recruitment-dubai': '2026-11-13',
   '/practice-areas/compliance-officer': '2026-11-13',
   '/services/legal-executive-search': '2026-11-13',
@@ -138,7 +139,8 @@ export function getEmployerSitemapEntries(): MetadataRoute.Sitemap {
   }))
 
   const inHousePages = inHouseRecruitmentLocales.map(locale => ({ ...localizedEntry(inHouseRecruitmentPath, locale, inHouseRecruitmentLocales), priority: 0.6 }))
-  return [...localizedPages, ...authorityPages, ...gatedAuthorityPages, ...englishPages, ...inHousePages]
+  const dachPages = dachSlugs.flatMap(slug => (['en', 'de'] as const).map(locale => ({ ...localizedEntry(`/${slug}`, locale, ['en', 'de']), lastModified: '2026-12-02' })))
+  return [...localizedPages, ...authorityPages, ...gatedAuthorityPages, ...englishPages, ...inHousePages, ...dachPages]
     .filter(entry => !/\/(?:cs\/|de\/|pl\/)?candidates$/.test(new URL(entry.url).pathname))
     .map(entry => {
       const path = new URL(entry.url).pathname

@@ -1,5 +1,6 @@
 "use client"
 
+import { DachEmployerLinks } from '@/components/dach-employer-links'
 import type { ReactNode } from 'react'
 
 import Link from 'next/link'
@@ -168,6 +169,7 @@ function HireInHouseCounselPage({ editorialSupplement }: { editorialSupplement: 
         <RolesSection />
         <RecruitmentBrief audience="in-house" />
         {editorialSupplement}
+        <DachEmployerLinks />
         <CTASection />
       </main>
       <Footer />

@@ -14,7 +14,8 @@ export function GermanEmployerPaths() {
           <ul className="mt-5 space-y-3 text-navy">
             <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/clients#inhouse-suchprofil">Suchprofil für Ihren Unternehmensjuristen vorbereiten</Link></li>
             <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/hire-in-house-counsel">Legal Counsel oder ersten Inhouse-Juristen einstellen</Link></li>
-            <li><Link className="underline underline-offset-4 hover:text-gold" href="/legal-recruitment-germany">Personalbedarf in Deutschland konkretisieren (Englisch)</Link></li>
+            <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/hire-in-house-counsel-germany">Unternehmensjuristen in Deutschland finden</Link></li>
+            <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/hire-in-house-counsel-austria">Unternehmensjuristen in Österreich finden</Link></li>
             <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/practice-areas/general-counsel">General Counsel oder Head of Legal finden</Link></li>
             <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/practice-areas/compliance-officer">Compliance-Führungskraft finden</Link></li>
           </ul>
@@ -24,6 +25,8 @@ export function GermanEmployerPaths() {
           <h3 className="font-serif text-2xl text-navy">Für Anwaltskanzleien</h3>
           <p className="mt-4 leading-relaxed text-gray-600">Sie suchen einen Partner, Counsel oder Senior Associate, möchten ein Team verstärken oder eine Praxis aufbauen? Besprechen Sie Fachgebiet, Standort und die Anforderungen Ihrer Kanzlei.</p>
           <ul className="mt-5 space-y-3 text-navy">
+            <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/law-firm-recruitment-germany">Partner und Anwaltsteams in Deutschland finden</Link></li>
+            <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/law-firm-recruitment-austria">Rechtsanwälte und Partner in Österreich finden</Link></li>
             <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/clients">Zusammenarbeit mit B Solution</Link></li>
             <li><Link className="underline underline-offset-4 hover:text-gold" href="/de/services/legal-executive-search">Ablauf einer vertraulichen Executive Search</Link></li>
           </ul>
