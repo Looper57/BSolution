@@ -99,9 +99,10 @@ export function LegalJobsListing({ locale, jobs, country }: { locale: Locale; jo
 export function LegalJobDetail({ locale, job, relatedJobs = [] }: { locale: Locale; job: LegalJob; relatedJobs?: LegalJob[] }) {
   const copy = COPY[locale]
   const listed = new Date(job.postedAt ?? job.firstSeenAt).toLocaleDateString(locale === 'en' ? 'en-GB' : locale)
+  const canonicalLocale = job.summaryLocale === locale ? locale : 'en'
   return (
     <Shell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ '@context': 'https://schema.org', ...buildWebPageSchema({ name: job.title, description: job.summary, url: absoluteUrl(locale, legalJobPath(job)), locale }) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ '@context': 'https://schema.org', ...buildWebPageSchema({ name: job.title, description: job.summary, url: absoluteUrl(canonicalLocale, legalJobPath(job)), locale: canonicalLocale }) }) }} />
       <section className="bg-background pt-32 pb-16 lg:pt-40">
         <div className="mx-auto max-w-[960px] px-6 lg:px-8">
           <Link href={localizedPath(locale, job.country ? legalJobsCountryPath(job.country) : legalJobsPath)} className="text-sm text-gold">← {copy.back}</Link>
