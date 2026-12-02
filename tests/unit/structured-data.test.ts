@@ -5,6 +5,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
   buildServiceSchema,
+  buildWebPageSchema,
   globalStructuredData,
   serializeJsonLd,
 } from '@/lib/structured-data'
@@ -83,6 +84,12 @@ describe('structured data', () => {
       provider: { '@id': STRUCTURED_DATA_IDS.organization },
     })
     expect(breadcrumbs.itemListElement.map((item) => item.position)).toEqual([1, 2, 3])
+  })
+
+  it('keeps content language on WebPage, never on a generic Service where schema.org does not define it', () => {
+    const input = { name: 'Unternehmensjuristen in Österreich finden', description: 'Recruitment for employers.', url: 'https://www.bsolution.eu/de/hire-in-house-counsel-austria', locale: 'de' as const }
+    expect(buildWebPageSchema(input)).toMatchObject({ inLanguage: 'de' })
+    expect(buildServiceSchema(input)).not.toHaveProperty('inLanguage')
   })
 
   it('builds FAQPage only from supplied visible FAQ content', () => {
