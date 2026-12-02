@@ -12,6 +12,7 @@ for (const locale of ['en', 'cs'] as const) {
     await page.goto(path)
     await expect(page.locator('h1')).toContainText(locale === 'cs' ? 'Další kapitola' : 'Your legal practice')
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.bsolution.eu${path}`)
+    await expect(page.getByRole('link', { name: locale === 'cs' ? 'Read this opportunity in English →' : 'Číst tuto příležitost česky →', exact: true })).toHaveAttribute('href', `${locale === 'cs' ? '' : '/cs'}/prague-law-firm-opportunity`)
     const teamCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: locale === 'cs' ? 'Právní tým' : 'Legal team', exact: true }) })
     await teamCard.getByRole('link').click()
     const form = page.locator('#contact-form')
