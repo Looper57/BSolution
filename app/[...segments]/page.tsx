@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { mandateSearchDescription } from '@/lib/mandate-discovery'
 import { notFound } from 'next/navigation'
 import AboutPage from '@/app/about/page'
 import ClientsPage from '@/app/clients/page'
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }: { params: Promise<{ segments:
     const job = getJobBySlug(path[1])
     if (!job) return NOT_FOUND_METADATA
     const title = locale === 'cs' ? job.titleCs : job.title
-    const description = locale === 'cs' ? job.shortDescriptionCs : job.shortDescription
+    const description = mandateSearchDescription(job, locale)
     const jobPath = `/positions/${job.slug}`
     const metadata = socialMetadata(locale, jobPath, `${title} - ${locale === 'cs' ? job.locationCs : job.location}`, description)
     metadata.alternates = positionAlternates(locale, jobPath)

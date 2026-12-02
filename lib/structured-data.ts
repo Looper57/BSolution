@@ -94,6 +94,9 @@ export const professionalServiceSchema = {
     { '@type': 'Place', name: 'Europe' },
     { '@type': 'Place', name: 'Middle East' },
   ],
+  // ProfessionalService is a LocalBusiness subtype: Google requires its
+  // own address; the parent Organization's address is not inherited.
+  address: organizationSchema.address,
   parentOrganization: { '@id': STRUCTURED_DATA_IDS.organization },
 } as const
 
@@ -200,4 +203,19 @@ export function buildFaqPageSchema(url: string, items: FaqItem[]) {
 
 export function serializeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+
+
+export function buildCollectionPageSchema(input: PageSchemaInput, items: readonly { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    ...buildWebPageSchema(input),
+    '@type': 'CollectionPage',
+    mainEntity: {
+      '@type': 'ItemList',
+      '@id': `${input.url}#items`,
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: item.url })),
+    },
+  }
 }

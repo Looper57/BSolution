@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { legalJobSearchTitle } from '@/lib/legal-job-search-title'
 import { absoluteUrl, buildAlternates, SITE_URL, type Locale } from '@/lib/i18n/config'
 import { LegalJobDetail, LegalJobsListing } from '@/components/legal-jobs'
-import { COPY, countryName, getLegalJob, getLegalJobs, isCountrySegment, isJobId, legalJobPath, legalJobsCountryPath, legalJobsPath, type LegalJob } from '@/lib/legal-jobs'
+import { COPY, countryName, getLegalJobs, relatedLegalJobs, isCountrySegment, isJobId, legalJobPath, legalJobsCountryPath, legalJobsPath, type LegalJob } from '@/lib/legal-jobs'
 
 const NOINDEX: Metadata = { robots: { index: false, follow: true } }
 const ogLocales: Record<Locale, string> = { en: 'en_GB', cs: 'cs_CZ', de: 'de_DE', pl: 'pl_PL' }
@@ -55,6 +55,7 @@ export async function legalJobsMetadata(locale: Locale, segment: string | null):
 export async function legalJobsPage(locale: Locale, segment: string | null): Promise<React.ReactElement | null> {
   if (segment === null) return <LegalJobsListing locale={locale} jobs={await getLegalJobs(locale)} country={null} />
   if (isCountrySegment(segment)) return <LegalJobsListing locale={locale} jobs={await getLegalJobs(locale)} country={segment.toUpperCase()} />
-  const job: LegalJob | null = isJobId(segment) ? await getLegalJob(segment, locale) : null
-  return job ? <LegalJobDetail locale={locale} job={job} /> : null
+  const jobs = isJobId(segment) ? await getLegalJobs(locale) : []
+  const job: LegalJob | undefined = jobs.find(item => item.id === segment)
+  return job ? <LegalJobDetail locale={locale} job={job} relatedJobs={relatedLegalJobs(job, jobs)} /> : null
 }

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { mandateSearchDescription } from '@/lib/mandate-discovery'
 import type { Metadata } from 'next'
 import { getJobBySlug, getAllJobs } from '@/lib/jobs-data'
 import { JobDetailClient } from './job-detail-client'
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   
   return {
     title: `${job.title} - ${job.location}`,
-    description: job.shortDescription,
+    description: mandateSearchDescription(job, 'en'),
     alternates: {
       canonical: `https://www.bsolution.eu/positions/${resolvedParams.slug}`,
       languages: {
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       siteName: 'B Solution',
       title: `${job.title} - ${job.location} | B Solution`,
-      description: job.shortDescription,
+      description: mandateSearchDescription(job, 'en'),
       type: 'website',
       locale: 'en_GB',
       url: `https://www.bsolution.eu/positions/${resolvedParams.slug}`,
