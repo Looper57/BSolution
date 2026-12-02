@@ -142,14 +142,13 @@ export function buildArticleSchema({ name, description, url, locale }: PageSchem
   }
 }
 
-export function buildServiceSchema({ name, description, url, locale }: PageSchemaInput) {
+export function buildServiceSchema({ name, description, url }: PageSchemaInput) {
   return {
     '@type': 'Service',
     '@id': `${url}#service`,
     name,
     description,
     url,
-    inLanguage: locale,
     serviceType: name,
     provider: { '@id': STRUCTURED_DATA_IDS.organization },
     areaServed: [
