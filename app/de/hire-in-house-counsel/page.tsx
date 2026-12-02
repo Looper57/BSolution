@@ -1,3 +1,4 @@
+import { DachEmployerLinks } from '@/components/dach-employer-links'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/header'
@@ -91,7 +92,8 @@ export default function GermanInHouseRecruitmentPage() {
           <p className="mt-8"><Link href="/hire-in-house-counsel" hrefLang="en" className="text-navy underline underline-offset-4 hover:text-gold">In-house legal recruitment for companies (English)</Link></p>
         </div>
       </section>
-    </main>
+    <DachEmployerLinks locale="de" />
+      </main>
     <Footer />
   </LanguageProvider>
 }
