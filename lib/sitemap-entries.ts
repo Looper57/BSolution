@@ -5,6 +5,7 @@ import { jobsData } from '@/lib/jobs-data'
 import { getLivePositions, livePositionPath } from '@/lib/live-positions'
 import { getLegalJobs, legalJobPath, legalJobsCountryPath, legalJobsPath } from '@/lib/legal-jobs'
 import { AVAILABLE_LAWYERS, availableLawyersPath } from '@/lib/available-lawyers'
+import { pragueOpportunityPath } from '@/lib/prague-law-firm-opportunity'
 import { authorityEntities } from '@/lib/content'
 import { productionAuthorityCanonicalRoutes, productionAuthorityPages } from '@/lib/authority-pages'
 import { getSitemapEligibleSeoPages } from '@/lib/seo-pages'
@@ -149,6 +150,7 @@ export function getEmployerSitemapEntries(): MetadataRoute.Sitemap {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const employerEntries = getEmployerSitemapEntries()
   const candidatePages = LOCALES.map(locale => localizedEntry('/candidates', locale))
+  const opportunityPages = (['en', 'cs'] as const).map(locale => ({ ...localizedEntry(pragueOpportunityPath, locale, ['en', 'cs']), lastModified: '2026-12-02' }))
   const positionListings = positionContentLocales.map((locale) =>
     localizedEntry(positionListingPath, locale, positionContentLocales)
   )
@@ -204,7 +206,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
   }))
 
-  const entries = [...employerEntries, ...candidatePages, ...availableLawyerPages, ...positionListings, ...positionPages, ...openPositionPages, ...legalJobPages, ...legalPages]
+  const entries = [...employerEntries, ...candidatePages, ...opportunityPages, ...availableLawyerPages, ...positionListings, ...positionPages, ...openPositionPages, ...legalJobPages, ...legalPages]
   const urls = new Set(entries.map((entry) => entry.url))
   if (urls.size !== entries.length) throw new Error('Sitemap contains duplicate canonical URLs')
   return entries

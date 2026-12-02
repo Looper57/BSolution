@@ -7,6 +7,7 @@ export const contactFormPages = [
   '/hire-in-house-counsel', '/law-firm-recruitment',
   '/legal-recruitment-europe', '/legal-recruitment-germany',
   '/legal-recruitment-dubai', '/legal-recruitment-prague',
+  '/prague-law-firm-opportunity', '/cs/prague-law-firm-opportunity',
 ] as const
 
 export type ContactFormPage = typeof contactFormPages[number]
