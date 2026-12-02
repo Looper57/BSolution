@@ -14,7 +14,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
   'hire-in-house-counsel-germany': {
     en: {
       title: 'Hire Legal Counsel in Germany | In-House Recruitment',
-      description: 'Recruit a Legal Counsel, first in-house lawyer, Head of Legal or General Counsel in Germany. Define the role, working languages and German or regional remit with B Solution.',
+      description: 'Hire a Legal Counsel, first in-house lawyer, Head of Legal or General Counsel in Germany. Discuss the role, languages and regional remit with B Solution.',
       h1: 'Hire in-house legal counsel in Germany',
       intro: 'Your German business needs a lawyer who can turn legal advice into decisions. B Solution helps employers define and recruit for Legal Counsel, Senior Legal Counsel, Head of Legal and General Counsel roles, including the first legal hire in a growing company.',
       scope: 'Start with the work the person will own: German commercial contracts, advice to management, coordination with external counsel, or responsibility across several countries. A role based in Germany and a role advising on Germany from a regional hub need different search briefs.',
@@ -37,7 +37,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
     },
     de: {
       title: 'Unternehmensjuristen in Deutschland finden | B Solution',
-      description: 'Legal Counsel, ersten Unternehmensjuristen, Head of Legal oder General Counsel in Deutschland einstellen. B Solution unterstützt Unternehmen bei Suchprofil und Besetzung.',
+      description: 'Legal Counsel, Unternehmensjuristen oder General Counsel in Deutschland finden. Mit B Solution Aufgaben und Suchprofil für Ihr Unternehmen klären.',
       h1: 'Unternehmensjuristen und Legal Counsel in Deutschland finden',
       intro: 'Ihr Unternehmen braucht juristische Beratung, die im Geschäftsalltag zu Entscheidungen führt. B Solution unterstützt Arbeitgeber bei der Besetzung von Legal Counsel, Senior Legal Counsel, Head of Legal und General Counsel – auch wenn erstmals eine interne juristische Position entsteht.',
       scope: 'Entscheidend ist die tatsächliche Verantwortung: deutsche Wirtschaftsverträge, Beratung der Geschäftsführung, Steuerung externer Kanzleien oder mehrere betreute Länder. Eine Position mit Arbeitsort Deutschland braucht ein anderes Suchprofil als eine regionale Rolle, die Deutschland aus einem anderen Land betreut.',
@@ -62,7 +62,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
   'hire-in-house-counsel-austria': {
     en: {
       title: 'Hire In-House Legal Counsel in Austria | B Solution',
-      description: 'Recruit an Unternehmensjurist, Legal Counsel, Head of Legal or General Counsel for your Austrian business. Discuss Vienna-based and regional legal hiring with B Solution.',
+      description: 'Hire a Legal Counsel, Head of Legal or first in-house lawyer in Austria. Discuss Vienna-based and regional legal recruitment with B Solution.',
       h1: 'Hire in-house legal counsel in Austria',
       intro: 'For an Austrian company or an international group with operations in Austria, the right legal hire depends on how the business works. B Solution helps employers shape and recruit for corporate legal roles, from a first Unternehmensjurist to the head of a legal department.',
       scope: 'A Vienna-based regional team, an industrial business in Upper Austria and a company building its first legal function have different requirements. Define the employment location, Austrian legal responsibilities and any CEE or DACH remit before deciding on the candidate profile.',
@@ -85,7 +85,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
     },
     de: {
       title: 'Unternehmensjuristen in Österreich finden | B Solution',
-      description: 'Unternehmensjuristen, Legal Counsel, Head of Legal oder General Counsel für Österreich einstellen. Suchprofil für Wien, weitere Standorte und regionale Aufgaben mit B Solution klären.',
+      description: 'Unternehmensjuristen, Legal Counsel oder Head of Legal für Österreich finden. Mit B Solution Aufgaben, Arbeitsort und regionales Suchprofil klären.',
       h1: 'Unternehmensjuristen und Legal Counsel in Österreich finden',
       intro: 'Für ein österreichisches Unternehmen oder eine internationale Gruppe mit Geschäft in Österreich muss die juristische Besetzung zum tatsächlichen Betrieb passen. B Solution unterstützt Arbeitgeber vom ersten Unternehmensjuristen bis zur Leitung einer Rechtsabteilung.',
       scope: 'Ein regionales Team in Wien, ein Industriebetrieb in Oberösterreich und ein Unternehmen mit der ersten internen Rechtsfunktion brauchen unterschiedliche Profile. Klären Sie Arbeitsort, österreichische Zuständigkeiten und einen möglichen CEE- oder DACH-Auftrag, bevor das Kandidatenprofil festgelegt wird.',
@@ -110,7 +110,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
   'law-firm-recruitment-germany': {
     en: {
       title: 'Law Firm Recruitment Germany | Partners, Counsel & Teams',
-      description: 'Discuss partner, counsel, senior associate and legal team recruitment for a law firm in Germany. B Solution helps define practice fit, responsibilities and a confidential search brief.',
+      description: 'Recruit partners, counsel and legal teams for law firms in Germany. Discuss practice requirements and a confidential search brief with B Solution.',
       h1: 'Recruit partners, counsel and legal teams in Germany',
       intro: 'A law firm hiring in Germany needs more than a matching practice-area label. B Solution helps firms define senior lawyer, partner and team recruitment around the work to be delivered, the practice strategy and the conditions for a successful move.',
       scope: 'Whether you are strengthening an established office or exploring a new practice, separate delivery capacity, specialist expertise and business development expectations. A senior associate appointment is different from a lateral partner move or the integration of a team.',
@@ -133,7 +133,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
     },
     de: {
       title: 'Personalberatung für Kanzleien in Deutschland | B Solution',
-      description: 'Partner, Counsel, Senior Associates oder Anwaltsteams in Deutschland finden. Mit B Solution Praxisbedarf, Integration und vertrauliches Suchmandat konkretisieren.',
+      description: 'Partner, Counsel und Anwaltsteams für Kanzleien in Deutschland finden. Mit B Solution Praxisbedarf, Integration und Suchumfang besprechen.',
       h1: 'Partner, Counsel und Anwaltsteams für Kanzleien in Deutschland finden',
       intro: 'Bei einer Kanzleibesetzung reicht das passende Rechtsgebiet allein nicht aus. B Solution unterstützt Kanzleien bei der Suche nach erfahrenen Anwälten, Partnern und Teams – ausgehend von Mandatsarbeit, Praxisstrategie und den Voraussetzungen eines tragfähigen Wechsels.',
       scope: 'Ob Sie einen bestehenden Standort verstärken oder ein Rechtsgebiet aufbauen: Trennen Sie Bearbeitungskapazität, Spezialwissen und Erwartungen an die Geschäftsentwicklung. Ein Senior Associate erfordert ein anderes Suchprofil als ein Partnerwechsel oder die Integration eines Teams.',
@@ -158,7 +158,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
   'law-firm-recruitment-austria': {
     en: {
       title: 'Law Firm Recruitment Austria | Partners, Counsel & Teams',
-      description: 'Recruit senior lawyers, partners and legal teams for a law firm in Austria. Discuss practice growth, succession and Vienna or regional hiring requirements with B Solution.',
+      description: 'Recruit senior lawyers, partners and teams for a law firm in Austria. Discuss practice growth, succession and Vienna or regional hiring with B Solution.',
       h1: 'Recruit senior lawyers, partners and teams in Austria',
       intro: 'For an Austrian law firm, a senior appointment should strengthen the practice you intend to build. B Solution helps firms define partner, experienced lawyer and team searches around Austrian client work, international mandates and the practical requirements of integration.',
       scope: 'A Vienna-based international practice and a specialist firm elsewhere in Austria may need different experience, client skills and working arrangements. Begin with the mandate mix and the level of responsibility, then decide whether an individual or team is the appropriate solution.',
@@ -181,7 +181,7 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
     },
     de: {
       title: 'Personalberatung für Kanzleien in Österreich | B Solution',
-      description: 'Erfahrene Rechtsanwälte, Partner und Anwaltsteams für Österreich finden. Mit B Solution Praxisaufbau, Nachfolge und Besetzungen in Wien oder weiteren Standorten besprechen.',
+      description: 'Rechtsanwälte, Partner und Teams für Kanzleien in Österreich finden. Mit B Solution Praxisaufbau, Nachfolge und den passenden Suchumfang besprechen.',
       h1: 'Rechtsanwälte, Partner und Teams für Kanzleien in Österreich finden',
       intro: 'Eine erfahrene juristische Besetzung soll die Praxis stärken, die Ihre Kanzlei entwickeln möchte. B Solution unterstützt Kanzleien bei Partner-, Anwalts- und Teamsuchen mit Blick auf österreichische Mandatsarbeit, internationale Aufgaben und die praktische Integration.',
       scope: 'Eine internationale Praxis in Wien und eine spezialisierte Kanzlei in einem anderen Teil Österreichs brauchen unterschiedliche Erfahrung, Mandantenkompetenz und Arbeitsmodelle. Beginnen Sie mit Mandatsstruktur und Verantwortung, bevor Sie sich auf eine einzelne Person oder ein Team festlegen.',

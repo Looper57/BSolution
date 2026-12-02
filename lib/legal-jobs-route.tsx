@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { legalJobSearchTitle } from '@/lib/legal-job-search-title'
 import { absoluteUrl, buildAlternates, SITE_URL, type Locale } from '@/lib/i18n/config'
 import { LegalJobDetail, LegalJobsListing } from '@/components/legal-jobs'
 import { COPY, countryName, getLegalJob, getLegalJobs, isCountrySegment, isJobId, legalJobPath, legalJobsCountryPath, legalJobsPath, type LegalJob } from '@/lib/legal-jobs'
@@ -40,10 +41,11 @@ export async function legalJobsMetadata(locale: Locale, segment: string | null):
     // An empty market page is thin content until the first advert arrives.
     return jobs.length === 0 ? { ...metadata, ...NOINDEX } : metadata
   }
-  const job = isJobId(segment) ? await getLegalJob(segment, locale) : null
+  const jobs = isJobId(segment) ? await getLegalJobs(locale) : []
+  const job = jobs.find(item => item.id === segment)
   if (!job) return NOINDEX
   const path = legalJobPath(job)
-  const title = searchTitle(`${job.title}${job.city ? ` – ${job.city}` : ''}`)
+  const title = legalJobSearchTitle(job, job.summaryLocale === locale ? locale : 'en', jobs)
   const description = job.summary.replace(/\s+/g, ' ').slice(0, 155)
   const alternates = job.summaryLocale === locale ? buildAlternates(locale, path) : { canonical: absoluteUrl('en', path) }
   return social(locale, path, title, description, alternates)
