@@ -1,3 +1,4 @@
+import { employerContentUpdates, contentRevisionDate } from '@/lib/content-dates'
 import type { MetadataRoute } from 'next'
 import { dachSlugs } from '@/lib/dach-employers'
 import { sitemapDate } from '@/lib/sitemap-date'
@@ -32,38 +33,6 @@ import {
 // currently renders noindex — a sitemap entry pointing at a noindex page
 // (2026-08-22 Ahrefs audit).
 const productionGatedBasePaths = new Set(productionAuthorityPages.map((page) => page.basePath))
-
-// Significant, source-reviewed content edits only. Never use the sitemap
-// generation time as a modification date for unchanged pages.
-const employerContentUpdates: Readonly<Record<string, string>> = {
-  '/': '2026-11-13',
-  '/de': '2026-12-02',
-  '/clients': '2026-11-13',
-  '/cs/clients': '2026-11-13',
-  '/de/clients': '2026-11-14',
-  '/pl/clients': '2026-11-13',
-  '/for-companies': '2026-11-14',
-  '/hire-legal-leader': '2026-11-14',
-  '/law-firm-recruitment': '2026-12-02',
-  '/hire-in-house-counsel': '2026-12-02',
-  '/de/hire-in-house-counsel': '2026-12-02',
-  '/legal-recruitment-europe': '2026-12-02',
-  '/locations/united-kingdom': '2026-11-13',
-  '/cs/locations/united-kingdom': '2026-11-13',
-  '/de/locations/united-kingdom': '2026-11-13',
-  '/pl/locations/united-kingdom': '2026-11-13',
-  '/legal-recruitment-germany': '2026-12-02',
-  '/legal-recruitment-dubai': '2026-11-13',
-  '/practice-areas/compliance-officer': '2026-11-13',
-  '/services/legal-executive-search': '2026-11-13',
-  '/cs/services/legal-executive-search': '2026-11-13',
-  '/de/services/legal-executive-search': '2026-11-13',
-  '/pl/services/legal-executive-search': '2026-11-13',
-  '/practice-areas/general-counsel': '2026-11-14',
-  '/de/practice-areas/general-counsel': '2026-11-14',
-  '/cs/practice-areas/general-counsel': '2026-11-14',
-  '/pl/practice-areas/general-counsel': '2026-11-14',
-}
 
 // `localizedPath` deliberately returns `/` for the English root so on-page
 // `<Link href>` navigation is never an empty string — correct for
@@ -144,7 +113,7 @@ export function getEmployerSitemapEntries(): MetadataRoute.Sitemap {
     .filter(entry => !/\/(?:cs\/|de\/|pl\/)?candidates$/.test(new URL(entry.url).pathname))
     .map(entry => {
       const path = new URL(entry.url).pathname
-      const updated = [employerContentUpdates[path], editorialDates[path]].filter(Boolean).sort().at(-1)
+      const updated = [employerContentUpdates[path], editorialDates[path], contentRevisionDate(path)].filter(Boolean).sort().at(-1)
       return updated ? { ...entry, lastModified: updated } : entry
     })
 }
@@ -211,5 +180,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = [...employerEntries, ...candidatePages, ...opportunityPages, ...availableLawyerPages, ...positionListings, ...positionPages, ...openPositionPages, ...legalJobPages, ...legalPages]
   const urls = new Set(entries.map((entry) => entry.url))
   if (urls.size !== entries.length) throw new Error('Sitemap contains duplicate canonical URLs')
-  return entries
+  return entries.map(entry => {
+    const revised = contentRevisionDate(entry.url)
+    const existing = entry.lastModified instanceof Date ? entry.lastModified.toISOString() : entry.lastModified
+    return revised ? { ...entry, lastModified: [existing, revised].filter(Boolean).sort().at(-1) } : entry
+  })
 }

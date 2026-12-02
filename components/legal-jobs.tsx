@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer'
 import { LanguageProvider } from '@/lib/language-context'
 import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n/config'
 import { COPY, ROLE_LABEL, countryName, legalJobPath, legalJobsCountryPath, legalJobsPath, place, type LegalJob } from '@/lib/legal-jobs'
-import { buildCollectionPageSchema, serializeJsonLd } from '@/lib/structured-data'
+import { buildCollectionPageSchema, buildWebPageSchema, serializeJsonLd } from '@/lib/structured-data'
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -101,6 +101,7 @@ export function LegalJobDetail({ locale, job, relatedJobs = [] }: { locale: Loca
   const listed = new Date(job.postedAt ?? job.firstSeenAt).toLocaleDateString(locale === 'en' ? 'en-GB' : locale)
   return (
     <Shell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ '@context': 'https://schema.org', ...buildWebPageSchema({ name: job.title, description: job.summary, url: absoluteUrl(locale, legalJobPath(job)), locale }) }) }} />
       <section className="bg-background pt-32 pb-16 lg:pt-40">
         <div className="mx-auto max-w-[960px] px-6 lg:px-8">
           <Link href={localizedPath(locale, job.country ? legalJobsCountryPath(job.country) : legalJobsPath)} className="text-sm text-gold">← {copy.back}</Link>

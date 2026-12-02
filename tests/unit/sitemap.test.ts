@@ -81,7 +81,7 @@ describe('employer discovery independent of external feeds', () => {
       expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
       // Only genuinely updated employer pages carry review dates;
       // unchanged pages do not acquire a generated "today" timestamp.
-      expect(employers.filter(entry => entry.lastModified && entry.lastModified !== '2026-12-02').map(entry => entry.url).sort()).toEqual([
+      expect(employers.filter(entry => entry.lastModified && entry.lastModified !== '2026-12-02' && entry.lastModified !== '2026-08-22').map(entry => entry.url).sort()).toEqual([
         'https://www.bsolution.eu',
         'https://www.bsolution.eu/clients',
         'https://www.bsolution.eu/cs/clients',
@@ -115,7 +115,8 @@ describe('employer discovery independent of external feeds', () => {
         'https://www.bsolution.eu/practice-areas/general-counsel',
       ])
       expect(xml.match(/<lastmod>2026-11-14<\/lastmod>/g)).toHaveLength(7)
-      expect(employers.filter(entry => entry.lastModified === '2026-12-02')).toHaveLength(14)
+      expect(employers.filter(entry => entry.lastModified === '2026-12-02')).toHaveLength(22)
+      expect(employers.filter(entry => entry.lastModified === '2026-08-22')).toHaveLength(4)
       expect(xml).not.toContain('<lastmod>2026-11-12</lastmod>')
       expect(fetch).not.toHaveBeenCalled()
       // An unavailable publication feed must not silently publish a new
@@ -128,7 +129,7 @@ describe('employer discovery independent of external feeds', () => {
     } finally { vi.unstubAllGlobals(); vi.useRealTimers() }
   })
 
-  it('serializes timezone-less dates on source and translated job pages and omits malformed dates', async () => {
+  it('keeps normalized feed dates and applies actual later template revisions without propagating malformed dates', async () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
       if (url.includes('/positions?')) return new Response(JSON.stringify({ positions: [
         { id: 123, title: 'Legal Counsel', validThrough: '2099-12-31T23:59:59Z', postedAt: '2026-11-11T05:23:02.93' },
@@ -143,8 +144,8 @@ describe('employer discovery independent of external feeds', () => {
       const entries = await sitemap()
       expect(entries.find(entry => entry.url.includes('/positions/open/123-'))?.lastModified).toBe('2026-11-11')
       for (const prefix of ['', '/cs', '/de', '/pl']) {
-        expect(entries.find(entry => entry.url === `https://www.bsolution.eu${prefix}/legal-jobs/11111111-1111-4111-8111-111111111111`)?.lastModified).toBe('2026-11-10')
-        expect(entries.find(entry => entry.url === `https://www.bsolution.eu${prefix}/legal-jobs/22222222-2222-4222-8222-222222222222`)?.lastModified).toBeUndefined()
+        expect(entries.find(entry => entry.url === `https://www.bsolution.eu${prefix}/legal-jobs/11111111-1111-4111-8111-111111111111`)?.lastModified).toBe('2026-12-02')
+        expect(entries.find(entry => entry.url === `https://www.bsolution.eu${prefix}/legal-jobs/22222222-2222-4222-8222-222222222222`)?.lastModified).toBe('2026-12-02')
       }
     } finally { vi.unstubAllGlobals() }
   })

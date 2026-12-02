@@ -1,3 +1,4 @@
+import { contentRevisionDate } from '@/lib/content-dates'
 import type { Locale } from '@/lib/i18n/config'
 
 export const STRUCTURED_DATA_IDS = {
@@ -125,6 +126,7 @@ export function buildWebPageSchema({ name, description, url, locale }: PageSchem
     description,
     url,
     inLanguage: locale,
+    ...(contentRevisionDate(url) ? { dateModified: contentRevisionDate(url) } : {}),
     isPartOf: { '@id': STRUCTURED_DATA_IDS.website },
     about: { '@id': STRUCTURED_DATA_IDS.organization },
     publisher: { '@id': STRUCTURED_DATA_IDS.organization },
@@ -139,6 +141,7 @@ export function buildArticleSchema({ name, description, url, locale }: PageSchem
     description,
     url,
     inLanguage: locale,
+    ...(contentRevisionDate(url) ? { dateModified: contentRevisionDate(url) } : {}),
     mainEntityOfPage: { '@id': `${url}#webpage` },
     isPartOf: { '@id': STRUCTURED_DATA_IDS.website },
     publisher: { '@id': STRUCTURED_DATA_IDS.organization },
