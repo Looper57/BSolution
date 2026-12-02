@@ -910,10 +910,13 @@ for (const market of [
 
 test('German employers can reach corporate hiring briefs and a German search enquiry', async ({ page }) => {
   await page.goto('/de')
-  await page.getByRole('link', { name: 'Personalbedarf in Deutschland konkretisieren (Englisch)', exact: true }).click()
-  await expect(page).toHaveURL(/legal-recruitment-germany$/)
+  await page.getByRole('link', { name: 'Unternehmensjuristen in Deutschland finden', exact: true }).click()
+  await expect(page).toHaveURL(/de\/hire-in-house-counsel-germany$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+  await expect(page.getByRole('heading', { level: 1, name: 'Unternehmensjuristen und Legal Counsel in Deutschland finden', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Read this page in English →', exact: true }).click()
+  await expect(page).toHaveURL(/\/hire-in-house-counsel-germany$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByRole('heading', { name: 'Define your legal recruitment brief for Germany', exact: true })).toBeVisible()
   await page.locator('header a[href="/clients"]').click()
   await expect(page).toHaveURL(/clients$/)
   await page.locator('header').getByRole('button', { name: 'Auf Deutsch umschalten', exact: true }).click()
