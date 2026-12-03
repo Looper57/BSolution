@@ -29,26 +29,36 @@ export interface LegalJob {
 
 const FEED_URL = process.env.LAWBRIDGE_LEGAL_JOBS_FEED_URL ?? 'https://www.lawbridge.eu/api/recruitment/legal-jobs'
 
-/** LawBridge caches the feed upstream. Do not add a second independent
- * snapshot here: details and sitemaps must see withdrawals together. */
-export async function getLegalJobs(locale: Locale, country: string | null = null): Promise<LegalJob[]> {
+export class LegalJobsUnavailableError extends Error {
+  constructor() {
+    super('Legal positions temporarily unavailable')
+    this.name = 'LegalJobsUnavailableError'
+  }
+}
+
+/** A failed feed is not proof that an advert closed. Critical readers must
+ * fail temporarily instead of publishing a 404 or a truncated sitemap.
+ * LawBridge caches upstream; do not independently retain withdrawn adverts. */
+export async function getLegalJobs(locale: Locale, country: string | null = null, options: { required?: boolean } = {}): Promise<LegalJob[]> {
   try {
     // Listings, country pages, details and sitemap generation must use one
     // collection per locale. Independently cached ?country / ?id requests
     // could keep a closed advert indexable after its incoming links vanished.
     const url = `${FEED_URL}?locale=${locale}`
     const response = await fetch(url, { cache: 'no-store' })
-    if (!response.ok) return []
+    if (!response.ok) throw new LegalJobsUnavailableError()
     const body = (await response.json()) as { jobs?: LegalJob[] }
-    return (body.jobs ?? []).filter((job) => job.status === 'open' && job.title && job.sourceUrl && (!country || job.country === country))
+    if (!Array.isArray(body?.jobs)) throw new LegalJobsUnavailableError()
+    return body.jobs.filter((job) => job.status === 'open' && job.title && job.sourceUrl && (!country || job.country === country))
   } catch {
+    if (options.required) throw new LegalJobsUnavailableError()
     return []
   }
 }
 
 export async function getLegalJob(id: string, locale: Locale): Promise<LegalJob | null> {
   if (!isJobId(id)) return null
-  return (await getLegalJobs(locale)).find(job => job.id === id) ?? null
+  return (await getLegalJobs(locale, null, { required: true })).find(job => job.id === id) ?? null
 }
 
 export function isJobId(value: string): boolean {

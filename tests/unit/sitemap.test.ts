@@ -9,7 +9,7 @@ describe('sitemap', () => {
   let entries: MetadataRoute.Sitemap = []
   let urls: string[] = []
   beforeAll(async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ positions: [] }), { status: 200 })))
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ positions: [], jobs: [] }), { status: 200 })))
     entries = await sitemap()
     urls = entries.map((entry) => entry.url)
     vi.unstubAllGlobals()

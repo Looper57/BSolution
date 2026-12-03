@@ -64,7 +64,7 @@ function localizedEntry(path: string, locale: Locale, alternateLocales: readonly
 
 async function translatedLegalJobPages(): Promise<MetadataRoute.Sitemap> {
   const perLocale = await Promise.all(LOCALES.filter((locale) => locale !== 'en').map(async (locale) =>
-    (await getLegalJobs(locale))
+    (await getLegalJobs(locale, null, { required: true }))
       .filter((job) => job.summaryLocale === locale)
       .map((job) => ({ url: absoluteCanonicalUrl(locale, legalJobPath(job)), lastModified: sitemapDate(job.postedAt ?? job.firstSeenAt), changeFrequency: 'weekly' as const, priority: 0.5 })),
   ))
@@ -157,7 +157,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // External legal positions (M13.3): the listing and every market page
   // that has adverts, in all locales; each advert's English page (a closed
   // one leaves the feed and the sitemap the same day).
-  const legalJobs = await getLegalJobs('en')
+  const legalJobs = await getLegalJobs('en', null, { required: true })
   const legalJobCountries = [...new Set(legalJobs.map((job) => job.country).filter((c): c is string => Boolean(c)))]
   const legalJobPages = [
     ...LOCALES.map((locale) => ({ ...localizedEntry(legalJobsPath, locale), changeFrequency: 'daily' as const })),
