@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { COPY, getLegalJob, getLegalJobs, isCountrySegment, isJobId, place, type LegalJob } from '@/lib/legal-jobs'
 import { LOCALES } from '@/lib/i18n/config'
-import { legalJobsMetadata } from '@/lib/legal-jobs-route'
+import { legalJobsMetadata, legalJobsPage } from '@/lib/legal-jobs-route'
 
 const JOB: LegalJob = { id: '0b8a1c2e-1111-4222-8333-944455556666', title: 'Senior Legal Counsel', employer: 'Firm', country: 'CZ', city: 'Prague', remote: false, role: 'in_house_counsel', seniority: 'senior', practiceAreas: ['corporate'], languages: ['en'], summary: 'Summary.', summaryLocale: 'en', sourceUrl: 'https://job-boards.greenhouse.io/firm/jobs/1', postedAt: null, firstSeenAt: '2026-10-29T00:00:00Z', status: 'open' }
 
@@ -15,10 +15,33 @@ describe('external legal jobs (M13.3)', () => {
   it('never shows a closed advert, and an unreachable feed is simply empty', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ jobs: [JOB, { ...JOB, id: 'x', status: 'closed' }] }))))
     expect((await getLegalJobs('en')).map((j) => j.id)).toEqual([JOB.id])
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ job: { ...JOB, status: 'closed' } }))))
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ jobs: [{ ...JOB, status: 'closed' }] }))))
     expect(await getLegalJob(JOB.id, 'en')).toBeNull()
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('down') }))
     expect(await getLegalJobs('cs')).toEqual([])
+  })
+
+  it.each(['network', 'http', 'invalid-json', 'invalid-shape'] as const)('never converts a %s feed failure into a missing advert or empty indexed market', async failure => {
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      if (failure === 'network') throw new Error('upstream private diagnostic')
+      if (failure === 'http') return new Response('unavailable', { status: 503 })
+      if (failure === 'invalid-json') return new Response('not json')
+      return new Response(JSON.stringify({ jobs: null }))
+    }))
+    await expect(getLegalJob(JOB.id, 'en')).rejects.toThrow('Legal positions temporarily unavailable')
+    for (const locale of LOCALES) {
+      for (const segment of [null, 'cz', JOB.id]) {
+        if (segment !== null) await expect(legalJobsMetadata(locale, segment)).rejects.toThrow('Legal positions temporarily unavailable')
+        await expect(legalJobsPage(locale, segment)).rejects.toThrow('Legal positions temporarily unavailable')
+      }
+    }
+  })
+
+  it('still returns a real missing advert after a successful empty or closed collection', async () => {
+    for (const jobs of [[], [{ ...JOB, status: 'closed' }]]) {
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ jobs }))))
+      expect(await legalJobsPage('en', JOB.id)).toBeNull()
+    }
   })
 
   it('tells a market page from an advert page', () => {

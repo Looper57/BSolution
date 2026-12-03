@@ -45,6 +45,18 @@ jobs:
       - name: Production build
         run: pnpm build
 
+      - name: Feed availability and historical redirect HTTP regression
+        run: pnpm exec tsx scripts/ci/feed-availability.mts
+
+      - name: Retain feed availability proof
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: feed-availability-proof
+          path: artifacts/feed-availability-proof.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Production contact observability
         run: pnpm exec tsx scripts/ci/contact-observability.mts
 

@@ -36,13 +36,13 @@ export async function legalJobsMetadata(locale: Locale, segment: string | null):
   if (isCountrySegment(segment)) {
     const name = countryName(segment.toUpperCase(), locale)
     const path = legalJobsCountryPath(segment)
-    const jobs = await getLegalJobs(locale, segment.toUpperCase())
+    const jobs = await getLegalJobs(locale, segment.toUpperCase(), { required: true })
     const searchName = segment.toUpperCase() === 'AE' ? { en: 'UAE', cs: 'SAE', de: 'VAE', pl: 'ZEA' }[locale] : name
     const metadata = social(locale, path, searchTitle(copy.countryTitle(searchName)), copy.countryMeta(searchName), buildAlternates(locale, path))
     // An empty market page is thin content until the first advert arrives.
     return jobs.length === 0 ? { ...metadata, ...NOINDEX } : metadata
   }
-  const jobs = isJobId(segment) ? await getLegalJobs(locale) : []
+  const jobs = isJobId(segment) ? await getLegalJobs(locale, null, { required: true }) : []
   const job = jobs.find(item => item.id === segment)
   if (!job) return NOINDEX
   const path = legalJobPath(job)
@@ -54,9 +54,9 @@ export async function legalJobsMetadata(locale: Locale, segment: string | null):
 
 /** null means 404: unknown segment, or an advert that closed or is not a lawyer role. */
 export async function legalJobsPage(locale: Locale, segment: string | null): Promise<React.ReactElement | null> {
-  if (segment === null) return <LegalJobsListing locale={locale} jobs={await getLegalJobs(locale)} country={null} />
-  if (isCountrySegment(segment)) return <LegalJobsListing locale={locale} jobs={await getLegalJobs(locale)} country={segment.toUpperCase()} />
-  const jobs = isJobId(segment) ? await getLegalJobs(locale) : []
+  if (segment === null) return <LegalJobsListing locale={locale} jobs={await getLegalJobs(locale, null, { required: true })} country={null} />
+  if (isCountrySegment(segment)) return <LegalJobsListing locale={locale} jobs={await getLegalJobs(locale, null, { required: true })} country={segment.toUpperCase()} />
+  const jobs = isJobId(segment) ? await getLegalJobs(locale, null, { required: true }) : []
   const job: LegalJob | undefined = jobs.find(item => item.id === segment)
   return job ? <LegalJobDetail locale={locale} job={job} relatedJobs={relatedLegalJobs(job, jobs)} /> : null
 }
