@@ -162,6 +162,13 @@ export function LawFirmValuationPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <section className={`bg-white ${sectionClass}`} aria-labelledby="valuation-process">
+          <div className={innerClass}>
+            <h2 id="valuation-process" className={h2Class}>{copy.process.title}</h2>
+            <ul className="mt-6 max-w-3xl list-disc space-y-3 pl-5 leading-relaxed text-charcoal/80">{copy.process.items.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+        </section>
+
         <section className={`bg-navy ${sectionClass} text-white`} aria-labelledby="valuation-contact">
           <div className={innerClass}>
             <h2 id="valuation-contact" className="font-serif text-3xl leading-tight md:text-4xl">{copy.contact.title}</h2>

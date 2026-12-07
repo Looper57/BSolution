@@ -16,14 +16,49 @@ export const currencies: readonly Currency[] = ['EUR', 'CZK', 'PLN', 'USD', 'GBP
 /** Market multiples pre-filled in the calculator (sources listed on the page). */
 export const defaultMultiples = { ownerLow: 1.5, ownerHigh: 3, revenueLow: 0.5, revenueHigh: 1 } as const
 
-/** Parses an amount typed with spaces, non-breaking spaces or a decimal comma. */
-export function parseAmount(raw: string): number | null {
-  const cleaned = raw.replace(/[\s  ']/g, '').replace(',', '.')
-  if (cleaned === '') return null
-  if (!/^-?\d+(?:\.\d+)?$/.test(cleaned)) return null
-  const value = Number(cleaned)
-  return Number.isFinite(value) ? value : null
+export type ParsedInput = { kind: 'empty' } | { kind: 'ok'; value: number } | { kind: 'invalid' }
+
+const SPACES = /[\s\u00a0\u202f']/g
+
+/**
+ * Reads a money amount as typed in any of the site languages: 1 500 000,
+ * 1,500,000, 1.500.000, 150,000 and 150.000 are all thousands groupings.
+ * A single comma or dot that is not followed by exactly three digits is a
+ * decimal point (2,5 or 2.5). Mixed forms such as 1.500.000,50 or
+ * 1,500,000.50 use the last separator as the decimal point. Anything else is
+ * reported as invalid instead of being silently misread.
+ */
+export function readAmount(raw: string): ParsedInput {
+  const compact = raw.replace(SPACES, '')
+  if (compact === '') return { kind: 'empty' }
+  const match = /^(-?)(\d[\d.,]*)$/.exec(compact)
+  if (!match) return { kind: 'invalid' }
+  const [, sign, body] = match
+  let normalised: string | null = null
+  if (/^\d+$/.test(body)) normalised = body
+  else if (/^\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(body)) normalised = body.replace(/[.,]/g, '')
+  else if (/^\d+[.,]\d+$/.test(body)) normalised = body.replace(',', '.')
+  else {
+    const mixed = /^(\d{1,3}([.,])\d{3}(?:\2\d{3})*)([.,])(\d+)$/.exec(body)
+    if (mixed && mixed[2] !== mixed[3]) normalised = `${mixed[1].replace(/[.,]/g, '')}.${mixed[4]}`
+  }
+  if (normalised === null) return { kind: 'invalid' }
+  const value = Number(`${sign}${normalised}`)
+  return Number.isFinite(value) ? { kind: 'ok', value } : { kind: 'invalid' }
 }
+
+/** Reads a multiple such as 1,5 or 1.5 (never a thousands grouping). */
+export function readMultiple(raw: string): ParsedInput {
+  const compact = raw.replace(SPACES, '')
+  if (compact === '') return { kind: 'empty' }
+  if (!/^\d+(?:[.,]\d+)?$/.test(compact)) return { kind: 'invalid' }
+  return { kind: 'ok', value: Number(compact.replace(',', '.')) }
+}
+
+const valueOf = (parsed: ParsedInput) => (parsed.kind === 'ok' ? parsed.value : null)
+/** Amount or null when the field is empty or cannot be read. */
+export const parseAmount = (raw: string) => valueOf(readAmount(raw))
+export const parseMultiple = (raw: string) => valueOf(readMultiple(raw))
 
 /**
  * Annual figure for the chosen period. Values are ordered oldest → latest
@@ -82,6 +117,18 @@ function multipleRange(range: readonly [number | null, number | null], fallback:
   return low <= high ? [low, high] : [high, low]
 }
 
+/**
+ * Owner earnings as a share of revenue, using only the years in which both
+ * revenue and profit were entered, so the two figures cover the same years.
+ */
+function marginOverMatchingYears(revenue: readonly (number | null)[], earnings: readonly (number | null)[], period: PeriodMode): number | null {
+  const both = [0, 1, 2].map(index => revenue[index] !== null && revenue[index] !== undefined && earnings[index] !== null)
+  if (!both.some(Boolean)) return null
+  const matchedRevenue = periodValue([0, 1, 2].map(index => (both[index] ? revenue[index] ?? null : null)), period)
+  const matchedEarnings = periodValue([0, 1, 2].map(index => (both[index] ? earnings[index] : null)), period)
+  return matchedRevenue !== null && matchedRevenue > 0 && matchedEarnings !== null ? (matchedEarnings / matchedRevenue) * 100 : null
+}
+
 export function valueLawFirm(input: ValuationInput): ValuationResult {
   const revenue = periodValue(input.revenue, input.period)
   const yearlyOwnerEarnings = [0, 1, 2].map(index => ownerEarnings(input.profit[index] ?? null, input.partnerPay[index] ?? null, input.marketSalary))
@@ -92,7 +139,7 @@ export function valueLawFirm(input: ValuationInput): ValuationResult {
   return {
     revenue,
     ownerEarnings: earnings,
-    margin: revenue !== null && revenue > 0 && earnings !== null ? (earnings / revenue) * 100 : null,
+    margin: marginOverMatchingYears(input.revenue, yearlyOwnerEarnings, input.period),
     ownerRange: earnings !== null && earnings > 0 ? [earnings * ownerLow, earnings * ownerHigh] : null,
     revenueRange: revenue !== null && revenue > 0 ? [revenue * revenueLow, revenue * revenueHigh] : null,
     nonPositiveEarnings,

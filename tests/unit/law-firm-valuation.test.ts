@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lawFirmValuationHref, lawFirmValuationMetadata, lawFirmValuationPath, ownerEarnings, parseAmount, periodValue, valueLawFirm, type ValuationInput } from '@/lib/law-firm-valuation'
+import { lawFirmValuationHref, lawFirmValuationMetadata, lawFirmValuationPath, ownerEarnings, parseAmount, parseMultiple, periodValue, readAmount, readMultiple, valueLawFirm, type ValuationInput } from '@/lib/law-firm-valuation'
 import { valuationCopy } from '@/lib/law-firm-valuation-copy'
 import { LOCALES } from '@/lib/i18n/config'
 import sitemap from '@/lib/sitemap-entries'
@@ -59,14 +59,34 @@ describe('law firm valuation calculation', () => {
     expect(result.margin).toBe(15)
   })
 
-  it('parses amounts typed with spaces, non-breaking spaces and decimal commas', () => {
-    expect(parseAmount('1 500 000')).toBe(1_500_000)
-    expect(parseAmount('1 500 000')).toBe(1_500_000)
+  it('reads thousands separators of every site language as whole amounts', () => {
+    for (const typed of ['150,000', '150.000', '150 000', '150\u00a0000', "150'000"]) expect(parseAmount(typed)).toBe(150_000)
+    for (const typed of ['1,500,000', '1.500.000', '1 500 000', '1\u00a0500\u202f000', '1500000']) expect(parseAmount(typed)).toBe(1_500_000)
+    expect(parseAmount('1.500.000,50')).toBe(1_500_000.5)
+    expect(parseAmount('1,500,000.50')).toBe(1_500_000.5)
+    expect(parseAmount('-300,000')).toBe(-300_000)
     expect(parseAmount('2,5')).toBe(2.5)
-    expect(parseAmount('-300000')).toBe(-300_000)
-    expect(parseAmount('')).toBeNull()
-    expect(parseAmount('abc')).toBeNull()
+    expect(parseAmount('2.5')).toBe(2.5)
+  })
+
+  it('flags entries that cannot be read unambiguously instead of dropping them silently', () => {
+    expect(readAmount('')).toEqual({ kind: 'empty' })
+    for (const typed of ['abc', '1.2.3', '12,34,567', '1,500.000.0', '1.5.000', '1,50,000', '€100', '1,500.000,5']) expect(readAmount(typed)).toEqual({ kind: 'invalid' })
     expect(parseAmount('1.2.3')).toBeNull()
+  })
+
+  it('reads multiples with a decimal comma or dot', () => {
+    expect(parseMultiple('1,5')).toBe(1.5)
+    expect(parseMultiple('1.5')).toBe(1.5)
+    expect(parseMultiple('3')).toBe(3)
+    expect(readMultiple('')).toEqual({ kind: 'empty' })
+    for (const typed of ['1.500.000', '1,5,0', 'x2', '-1']) expect(readMultiple(typed)).toEqual({ kind: 'invalid' })
+  })
+
+  it('computes the margin only over years that have both revenue and profit', () => {
+    const result = valueLawFirm({ ...base, period: 'average', revenue: [null, 1_000_000, 2_000_000], profit: [500_000, null, 400_000] })
+    expect(result.margin).toBe(20)
+    expect(valueLawFirm({ ...base, revenue: [1_000_000, null, null], profit: [null, null, 400_000] }).margin).toBeNull()
   })
 })
 

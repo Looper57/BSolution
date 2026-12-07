@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react'
 import type { Locale } from '@/lib/i18n/config'
 import type { ValuationCopy } from '@/lib/law-firm-valuation-copy'
-import { currencies, defaultMultiples, formatMoney, intlLocale, parseAmount, valueLawFirm, type Currency, type PeriodMode } from '@/lib/law-firm-valuation'
+import { currencies, defaultMultiples, formatMoney, intlLocale, parseAmount, parseMultiple, readAmount, readMultiple, valueLawFirm, type Currency, type PeriodMode } from '@/lib/law-firm-valuation'
 
 type Row = 'revenue' | 'profit' | 'partnerPay'
 const rows: readonly Row[] = ['revenue', 'profit', 'partnerPay']
@@ -33,8 +33,8 @@ export function LawFirmValuationCalculator({ locale, calc: t, risks: riskItems, 
     partnerPay: years.partnerPay.map(parseAmount),
     marketSalary: parseAmount(marketSalary),
     period,
-    ownerMultiple: [parseAmount(multiples.ownerLow), parseAmount(multiples.ownerHigh)],
-    revenueMultiple: [parseAmount(multiples.revenueLow), parseAmount(multiples.revenueHigh)],
+    ownerMultiple: [parseMultiple(multiples.ownerLow), parseMultiple(multiples.ownerHigh)],
+    revenueMultiple: [parseMultiple(multiples.revenueLow), parseMultiple(multiples.revenueHigh)],
   }), [years, marketSalary, period, multiples])
 
   const money = (value: number) => formatMoney(value, currency, locale)
@@ -47,6 +47,13 @@ export function LawFirmValuationCalculator({ locale, calc: t, risks: riskItems, 
     setMultiples(initialMultiples(locale))
     setRisks([])
   }
+  const multipleLabels = { ownerLow: t.ownerFrom, ownerHigh: `${t.ownerFrom} … ${t.to}`, revenueLow: t.revenueFrom, revenueHigh: `${t.revenueFrom} … ${t.to}` } as const
+  // Unreadable entries are left out of the calculation and named visibly.
+  const invalidFields = [
+    ...rows.flatMap(row => years[row].flatMap((value, index) => (readAmount(value).kind === 'invalid' ? [`${t[row]} – ${t.years[index]}`] : []))),
+    ...(readAmount(marketSalary).kind === 'invalid' ? [t.marketSalary] : []),
+    ...(Object.keys(multiples) as (keyof typeof multiples)[]).filter(key => readMultiple(multiples[key]).kind === 'invalid').map(key => multipleLabels[key]),
+  ]
   const warning = result.nonPositiveEarnings ? t.warnNonPositive : result.empty ? t.warnEmpty : ''
   const checkedRisks = riskItems.filter(risk => risks.includes(risk.id))
 
@@ -74,6 +81,7 @@ export function LawFirmValuationCalculator({ locale, calc: t, risks: riskItems, 
                           name={`${row}-${index}`}
                           inputMode="decimal"
                           aria-label={`${t[row]} – ${t.years[index]}`}
+                          aria-invalid={readAmount(years[row][index]).kind === 'invalid' || undefined}
                           value={years[row][index]}
                           onChange={event => setYear(row, index, event.target.value)}
                           className={inputClass}
@@ -91,7 +99,7 @@ export function LawFirmValuationCalculator({ locale, calc: t, risks: riskItems, 
         <fieldset className="min-w-0 mt-8 border-t border-navy/15 pt-4">
           <legend className="pt-2 font-medium text-navy">{t.adjustmentsLegend}</legend>
           <label className={labelClass} htmlFor={`${id}-salary`}>{t.marketSalary}</label>
-          <input id={`${id}-salary`} name="marketSalary" inputMode="decimal" value={marketSalary} onChange={event => setMarketSalary(event.target.value)} className={inputClass} />
+          <input id={`${id}-salary`} name="marketSalary" inputMode="decimal" aria-invalid={readAmount(marketSalary).kind === 'invalid' || undefined} value={marketSalary} onChange={event => setMarketSalary(event.target.value)} className={inputClass} />
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_10rem]">
             <div>
               <label className={labelClass} htmlFor={`${id}-period`}>{t.period}</label>
@@ -116,7 +124,7 @@ export function LawFirmValuationCalculator({ locale, calc: t, risks: riskItems, 
             {([['ownerLow', t.ownerFrom], ['ownerHigh', t.to], ['revenueLow', t.revenueFrom], ['revenueHigh', t.to]] as const).map(([key, label]) => (
               <div key={key}>
                 <label className={labelClass} htmlFor={`${id}-${key}`}>{label}</label>
-                <input id={`${id}-${key}`} name={key} inputMode="decimal" value={multiples[key]} onChange={event => setMultiples(previous => ({ ...previous, [key]: event.target.value }))} className={inputClass} />
+                <input id={`${id}-${key}`} name={key} inputMode="decimal" aria-invalid={readMultiple(multiples[key]).kind === 'invalid' || undefined} value={multiples[key]} onChange={event => setMultiples(previous => ({ ...previous, [key]: event.target.value }))} className={inputClass} />
               </div>
             ))}
           </div>
@@ -154,6 +162,7 @@ export function LawFirmValuationCalculator({ locale, calc: t, risks: riskItems, 
           <dt className="text-navy/70">{t.earningsRow}</dt><dd className="text-right font-medium text-navy" data-testid="valuation-owner-earnings">{result.ownerEarnings === null ? '–' : money(result.ownerEarnings)}</dd>
           <dt className="text-navy/70">{t.marginRow}</dt><dd className="text-right font-medium text-navy">{result.margin === null ? '–' : `${new Intl.NumberFormat(intlLocale[locale]).format(Math.round(result.margin))} %`}</dd>
         </dl>
+        {invalidFields.length > 0 && <div className="mt-4 rounded border border-red-700/40 bg-white p-3 text-sm text-red-800" role="alert" data-testid="valuation-invalid"><p className="font-medium">{t.warnInvalid}</p><ul className="mt-1 list-disc pl-5">{invalidFields.map(field => <li key={field}>{field}</li>)}</ul></div>}
         {warning && <p className="mt-4 text-sm font-medium text-navy" role="status">{warning}</p>}
         {checkedRisks.length > 0 && (
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-navy/80">
