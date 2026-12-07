@@ -67,11 +67,13 @@ describe('law firm valuation calculation', () => {
     expect(parseAmount('-300,000')).toBe(-300_000)
     expect(parseAmount('2,5')).toBe(2.5)
     expect(parseAmount('2.5')).toBe(2.5)
+    expect(parseAmount('2,50')).toBe(2.5)
+    expect(parseAmount('1.500.000,05')).toBe(1_500_000.05)
   })
 
   it('flags entries that cannot be read unambiguously instead of dropping them silently', () => {
     expect(readAmount('')).toEqual({ kind: 'empty' })
-    for (const typed of ['abc', '1.2.3', '12,34,567', '1,500.000.0', '1.5.000', '1,50,000', '€100', '1,500.000,5']) expect(readAmount(typed)).toEqual({ kind: 'invalid' })
+    for (const typed of ['abc', '1.2.3', '12,34,567', '1,500.000.0', '1.5.000', '1,50,000', '€100', '1,500.000,5', '1.500,000', '1,500.000', '1,5000', '1.5000', '12,3456', '1.500.000,505']) expect(readAmount(typed)).toEqual({ kind: 'invalid' })
     expect(parseAmount('1.2.3')).toBeNull()
   })
 

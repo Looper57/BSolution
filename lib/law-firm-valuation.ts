@@ -23,8 +23,8 @@ const SPACES = /[\s\u00a0\u202f']/g
 /**
  * Reads a money amount as typed in any of the site languages: 1 500 000,
  * 1,500,000, 1.500.000, 150,000 and 150.000 are all thousands groupings.
- * A single comma or dot that is not followed by exactly three digits is a
- * decimal point (2,5 or 2.5). Mixed forms such as 1.500.000,50 or
+ * A single comma or dot followed by one or two digits is a decimal point
+ * (2,5 or 2.50); amounts never have more than two decimal places. Mixed forms such as 1.500.000,50 or
  * 1,500,000.50 use the last separator as the decimal point. Anything else is
  * reported as invalid instead of being silently misread.
  */
@@ -37,9 +37,9 @@ export function readAmount(raw: string): ParsedInput {
   let normalised: string | null = null
   if (/^\d+$/.test(body)) normalised = body
   else if (/^\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(body)) normalised = body.replace(/[.,]/g, '')
-  else if (/^\d+[.,]\d+$/.test(body)) normalised = body.replace(',', '.')
+  else if (/^\d+[.,]\d{1,2}$/.test(body)) normalised = body.replace(',', '.')
   else {
-    const mixed = /^(\d{1,3}([.,])\d{3}(?:\2\d{3})*)([.,])(\d+)$/.exec(body)
+    const mixed = /^(\d{1,3}([.,])\d{3}(?:\2\d{3})*)([.,])(\d{1,2})$/.exec(body)
     if (mixed && mixed[2] !== mixed[3]) normalised = `${mixed[1].replace(/[.,]/g, '')}.${mixed[4]}`
   }
   if (normalised === null) return { kind: 'invalid' }

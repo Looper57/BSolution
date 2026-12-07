@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 const pages = [
   { locale: 'en', path: '/law-firm-valuation', h1: 'How much is a law firm worth?', revenue: 'Revenue – Latest year', profit: 'Profit before tax – Latest year', period: 'Latest year only (12 months)', expected: /€3,000,000\s–\s€4,500,000/ },
-  { locale: 'cs', path: '/cs/law-firm-valuation', h1: 'Kolik je advokátní kancelář hodná?', revenue: 'Tržby – Poslední rok', profit: 'Zisk před zdaněním – Poslední rok', period: 'Jen poslední rok (12 měsíců)', expected: /3\s000\s000\sKč\s–\s4\s500\s000\sKč/ },
+  { locale: 'cs', path: '/cs/law-firm-valuation', h1: 'Kolik je advokátní kancelář hodna?', revenue: 'Tržby – Poslední rok', profit: 'Zisk před zdaněním – Poslední rok', period: 'Jen poslední rok (12 měsíců)', expected: /3\s000\s000\sKč\s–\s4\s500\s000\sKč/ },
   { locale: 'de', path: '/de/law-firm-valuation', h1: 'Was ist eine Anwaltskanzlei wert?', revenue: 'Umsatz – Letztes Jahr', profit: 'Gewinn vor Steuern – Letztes Jahr', period: 'Nur das letzte Jahr (12 Monate)', expected: /3\.000\.000\s€\s–\s4\.500\.000\s€/ },
   { locale: 'pl', path: '/pl/law-firm-valuation', h1: 'Ile jest warta kancelaria prawna?', revenue: 'Przychody – Ostatni rok', profit: 'Zysk przed opodatkowaniem – Ostatni rok', period: 'Tylko ostatni rok (12 miesięcy)', expected: /3\s000\s000\szł\s–\s4\s500\s000\szł/ },
 ] as const
