@@ -8,9 +8,11 @@ import { ContactForm } from '@/components/contact-form'
 import { LanguageProvider } from '@/lib/language-context'
 import { opportunityAreas, opportunityCopy, opportunityMessageContext, opportunityProfiles, pragueOpportunityHref, type OpportunityLocale } from '@/lib/prague-law-firm-opportunity'
 import { localizedPath, type Locale } from '@/lib/i18n/config'
+import { lawFirmValuationHref, valuationDiscoveryCopy } from '@/lib/law-firm-valuation-discovery'
 
 function OpportunityContent({ locale }: { locale: OpportunityLocale }) {
   const copy = opportunityCopy[locale]
+  const valuation = valuationDiscoveryCopy[locale]
   const [profile, setProfile] = useState('')
   const [area, setArea] = useState('')
   const selectClass = 'mt-2 block w-full rounded-md border border-gray-light bg-white px-3 py-3 text-sm text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold'
@@ -28,6 +30,13 @@ function OpportunityContent({ locale }: { locale: OpportunityLocale }) {
           <a href="#contact-form" className="mt-8 inline-block bg-gold px-6 py-4 font-semibold text-navy hover:bg-gold-light">{copy.cta}</a>
           <p className="mt-6"><Link href={localizedPath(locale, '/positions')} className="text-sm underline underline-offset-4">← {copy.back}</Link></p>
           <p className="mt-4"><Link href={pragueOpportunityHref(locale === 'cs' ? 'en' : 'cs')} lang={locale === 'cs' ? 'en' : 'cs'} className="text-sm underline underline-offset-4">{locale === 'cs' ? 'Read this opportunity in English' : 'Číst tuto příležitost česky'} →</Link></p>
+        </div>
+      </section>
+      <section className="bg-white px-6 py-12 lg:px-16" aria-labelledby="opportunity-valuation-prompt" data-testid="opportunity-valuation-prompt">
+        <div className="mx-auto max-w-[1280px] border-l-4 border-gold pl-6">
+          <h2 id="opportunity-valuation-prompt" className="font-serif text-2xl text-navy md:text-3xl">{valuation.prompt}</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">{valuation.summary}</p>
+          <Link href={lawFirmValuationHref(locale)} className="mt-6 inline-block bg-navy px-6 py-4 font-semibold text-white hover:bg-navy/90">{valuation.action} →</Link>
         </div>
       </section>
       <section className="bg-cream px-6 py-16 lg:px-16">

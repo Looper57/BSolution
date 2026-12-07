@@ -1,6 +1,7 @@
 "use client"
 
 import Link from 'next/link'
+import { lawFirmValuationHref, valuationDiscoveryCopy } from '@/lib/law-firm-valuation-discovery'
 import { ContactForm } from '@/components/contact-form'
 import { LanguageProvider } from '@/lib/language-context'
 import { ArrowRight } from 'lucide-react'
@@ -582,6 +583,7 @@ function FooterPL() {
               <a href="#uslugi" className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">{f.execSearch}</a>
               <a href="#dla-firm" className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">{nav.clients}</a>
               <a href="#dla-kandydatow" className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">{nav.candidates}</a>
+              <Link href={lawFirmValuationHref('pl')} data-testid="footer-valuation-link" className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">{valuationDiscoveryCopy.pl.title}</Link>
             </nav>
           </div>
           

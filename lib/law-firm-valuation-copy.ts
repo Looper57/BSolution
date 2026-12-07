@@ -206,7 +206,7 @@ const en: ValuationCopy = {
       { question: 'Why is part of the price often paid later?', answer: 'Clients choose their lawyer personally and may leave after a sale. Buyers therefore often link part of the price to retained revenue (an earn-out) and ask the partner to stay through the handover.' },
       { question: 'Who can buy a law firm in the Czech Republic?', answer: 'Only lawyers may be partners in a Czech law firm company (Act No. 85/1996 Coll., Section 15), and only a lawyer can inherit a share. An investor who is not a lawyer cannot buy a share.' },
       { question: 'What should I prepare before selling my law firm?', answer: 'Profit and loss statements for three years, the partner’s pay for each year, a realistic market salary for a replacement, and revenue broken down by client, practice area and lawyer. Add agreements with lawyers, work in progress, receivables and debts.' },
-      { question: 'Is my enquiry about selling confidential?', answer: 'Yes. Your name, your firm’s name and your contact details are not published and are used only for internal contact within B Solution and LawBridge. All communication with interested parties goes through us, and we introduce the parties only after both have agreed. We process personal data in line with the GDPR and do not share it without consent.' },
+      { question: 'Is my enquiry about selling confidential?', answer: 'Yes. Your name, your firm’s name and your contact details are not published and are used only for internal contact within B Solution and LawBridge. All communication with interested parties goes through us, and we connect and introduce the parties only after both have agreed. We process personal data in line with the GDPR and do not share it without consent.' },
     ],
   },
   sources: {
@@ -223,7 +223,7 @@ const en: ValuationCopy = {
     items: [
       'The calculator is indicative and does not commit you to anything. It calculates only in your browser.',
       'If you want to sell a law firm, a team or your own practice, you can contact us. Your name, your firm’s name and your contact details are not published; they are used only for internal contact within B Solution and LawBridge.',
-      'All communication with interested parties goes through us, in both directions. We connect the contacts and introduce the parties only after both have agreed. We then help through the whole process.',
+      'All communication with interested parties goes through us, in both directions. Only after both parties have agreed do we connect them and introduce them to each other. We then guide you through the whole process.',
       'We process personal data in line with the GDPR and do not share it without consent.',
     ],
   },
@@ -236,8 +236,8 @@ const en: ValuationCopy = {
 
 const cs: ValuationCopy = {
   meta: {
-    title: 'Prodej advokátní kanceláře: kolik je hodna',
-    description: 'Kolik je advokátní kancelář hodna? Kalkulačka spočítá pásmo ceny ze zisku pro vlastníka a z tržeb a ukáže, co si před prodejem připravit.',
+    title: 'Jaká je hodnota advokátní kanceláře? Kalkulačka',
+    description: 'Jaká je hodnota advokátní kanceláře? Kalkulačka spočítá pásmo ceny ze zisku pro vlastníka a z tržeb a ukáže, co si před prodejem připravit.',
     ogLocale: 'cs_CZ',
     imageAlt: 'B Solution – kalkulačka hodnoty advokátní kanceláře',
   },
@@ -245,7 +245,7 @@ const cs: ValuationCopy = {
   scenarioScale: 1,
   breadcrumb: { label: 'Drobečková navigace', home: 'Úvod', page: 'Hodnota advokátní kanceláře' },
   eyebrow: 'Prodej advokátní kanceláře · Ocenění',
-  h1: 'Kolik je advokátní kancelář hodna?',
+  h1: 'Jaká je hodnota advokátní kanceláře?',
   answer: 'Malá advokátní kancelář, která stojí na partnerovi, se obvykle prodává za 2–3násobek ročního upraveného zisku: zisk + odměna partnera − tržní mzda advokáta, který by ho nahradil. Víc než 3násobek je reálný jen u dobře postavené kanceláře (3–4×) nebo u větší řízené kanceláře oceňované z EBITDA (3–6×; ve Velké Británii při prodeji investorům 5–8×); tržby × 0,5–1,0 slouží jen jako kontrola.',
   lead: 'Kalkulačka níže spočítá obě čísla z výkazu zisku a ztráty. Ukazuje, z čeho výsledek vychází, aby prodávající šel do jednání s reálnou představou, ne s přáním.',
   calc: {
@@ -363,20 +363,20 @@ const cs: ValuationCopy = {
     title: 'Kdo smí advokátní kancelář koupit: nejdřív profesní pravidla',
     paragraphs: [
       'Násobky na této stránce pocházejí z USA a Velké Británie. Na transakcích v České republice, Německu ani Polsku ověřené nejsou, berte je proto jako výchozí bod jednání, ne jako tržní cenu.',
-      'Profesní předpisy omezují, kdo smí advokátní kancelář vlastnit. V ČR mohou být společníky advokátní společnosti jen advokáti a podíl může zdědit jen advokát (zákon č. 85/1996 Sb., o advokacii, § 15). Jiné státy mají vlastní profesní pravidla vlastnictví.',
+      'Profesní předpisy omezují, kdo smí advokátní kancelář vlastnit. V ČR mohou být společníky advokátní společnosti jen advokáti a podíl může zdědit jen advokát (zákon č. 85/1996 Sb., o advokacii, § 15). V jiných státech platí pro vlastnictví advokátních kanceláří jejich vlastní profesní pravidla.',
       'Klientela není majetek, který lze prodat: klient si advokáta vybírá sám a spisy pod povinností mlčenlivosti lze předat jen s jeho souhlasem.',
     ],
   },
   faq: {
     title: 'Časté otázky',
     items: [
-      { question: 'Kolik je hodna malá advokátní kancelář?', answer: 'Obvykle zhruba 2–3násobek ročního zisku pro vlastníka, tedy zisku + odměny partnera − tržní mzdy náhradníka. Tržby × 0,5–1,0 jsou jen kontrola, protože kanceláře se stejnými tržbami mohou mít velmi rozdílný zisk.' },
+      { question: 'Jaká je hodnota advokátní kanceláře a jak se počítá?', answer: 'Malá kancelář, která stojí na partnerovi, se obvykle prodává zhruba za 2–3násobek ročního zisku pro vlastníka, tedy zisku + odměny partnera − tržní mzdy náhradníka. Tržby × 0,5–1,0 jsou jen kontrola, protože kanceláře se stejnými tržbami mohou mít velmi rozdílný zisk.' },
       { question: 'Co je zisk pro vlastníka (SDE)?', answer: 'Zisk před zdaněním plus odměna vlastníka zaúčtovaná v nákladech, minus tržní mzda advokáta, který by jeho práci dělal. Ukazuje, kolik kancelář vydělá kupci, který za tuto práci musí někomu zaplatit.' },
       { question: 'Kdy se advokátní kancelář prodá za víc než 3× zisku pro vlastníka?', answer: 'Když je dobře postavená (3–4× zisku pro vlastníka) nebo jde o větší řízenou kancelář, jejíž příjmy nestojí na jednom partnerovi, s opakovanými tržbami rozloženými mezi mnoho klientů a doloženým růstem. Takové kanceláře se oceňují na 3–6× EBITDA; ve Velké Británii investoři a kótované skupiny platili 5–8× zisku.' },
       { question: 'Proč se část ceny často platí až později?', answer: 'Klienti si vybírají advokáta osobně a po prodeji mohou odejít. Kupci proto často vážou část ceny na udržené tržby (earn-out) a chtějí, aby partner po dobu předání zůstal.' },
       { question: 'Kdo může v ČR koupit advokátní kancelář?', answer: 'Společníky advokátní společnosti mohou být jen advokáti (zákon č. 85/1996 Sb., § 15) a podíl může zdědit jen advokát. Investor, který není advokát, podíl koupit nemůže.' },
       { question: 'Co si připravit před prodejem advokátní kanceláře?', answer: 'Výkazy zisku a ztráty za tři roky, odměnu partnera za každý rok, reálnou tržní mzdu náhradníka a tržby rozdělené podle klientů, oblastí a lidí. K tomu smlouvy s advokáty, rozpracovanost, pohledávky a dluhy.' },
-      { question: 'Zůstane moje poptávka k prodeji důvěrná?', answer: 'Ano. Vaše jméno, název kanceláře a kontakty zůstávají neveřejné a slouží jen pro interní kontakt v B Solution a LawBridge. Veškerá komunikace se zájemci jde přes nás a strany vzájemně představíme až poté, co obě souhlasí. Osobní údaje zpracováváme podle GDPR a bez souhlasu je nesdílíme.' },
+      { question: 'Zůstane moje poptávka k prodeji důvěrná?', answer: 'Ano. Vaše jméno, název kanceláře a kontakty zůstávají neveřejné a slouží jen pro interní kontakt v B Solution a LawBridge. Veškerá komunikace se zájemci jde přes nás. Kontakty propojíme a strany vzájemně představíme až poté, co obě souhlasí. Osobní údaje zpracováváme podle GDPR a bez souhlasu je nesdílíme.' },
     ],
   },
   sources: {
@@ -393,7 +393,7 @@ const cs: ValuationCopy = {
     items: [
       'Kalkulačka je orientační a k ničemu nezavazuje. Počítá jen ve vašem prohlížeči.',
       'Pokud chcete prodat kancelář, tým nebo vlastní praxi, můžete se nám ozvat. Vaše jméno, název kanceláře a kontakty zůstávají neveřejné a slouží jen pro interní kontakt v B Solution a LawBridge.',
-      'Veškerá komunikace se zájemci jde přes nás, oběma směry. Kontakty propojíme a strany vzájemně představíme až poté, co obě souhlasí. Potom pomáháme celým procesem.',
+      'Veškerá komunikace se zájemci jde přes nás, oběma směry. Kontakty propojíme a strany vzájemně představíme až poté, co obě souhlasí, a poté vás provedeme celým procesem.',
       'Osobní údaje zpracováváme podle GDPR a bez souhlasu je nesdílíme.',
     ],
   },
@@ -546,7 +546,7 @@ const de: ValuationCopy = {
       { question: 'Warum wird ein Teil des Kaufpreises oft später gezahlt?', answer: 'Mandanten wählen ihren Anwalt persönlich und können nach einem Verkauf gehen. Käufer koppeln deshalb oft einen Teil des Preises an den gehaltenen Umsatz (Earn-out) und erwarten, dass der Partner während der Übergabe bleibt.' },
       { question: 'Wer darf eine Anwaltskanzlei kaufen?', answer: 'Das regelt das Berufsrecht des jeweiligen Landes. In Tschechien können nur Rechtsanwälte Gesellschafter einer Anwaltsgesellschaft sein (Gesetz Nr. 85/1996 Slg., § 15). In Deutschland regeln das die BRAO und die Berufsordnung.' },
       { question: 'Was sollte ich vor dem Verkauf meiner Kanzlei vorbereiten?', answer: 'Gewinn- und Verlustrechnungen für drei Jahre, die Vergütung des Partners für jedes Jahr, ein realistisches Marktgehalt für einen Nachfolger und den Umsatz nach Mandanten, Rechtsgebieten und Anwälten. Dazu Verträge mit Anwälten, unfertige Leistungen, Forderungen und Verbindlichkeiten.' },
-      { question: 'Bleibt meine Verkaufsanfrage vertraulich?', answer: 'Ja. Ihr Name, der Name der Kanzlei und Ihre Kontaktdaten werden nicht veröffentlicht und dienen nur dem internen Kontakt bei B Solution und LawBridge. Die gesamte Kommunikation mit Interessenten läuft über uns, und wir stellen die Parteien einander erst vor, wenn beide zugestimmt haben. Personenbezogene Daten verarbeiten wir nach der DSGVO und geben sie ohne Einwilligung nicht weiter.' },
+      { question: 'Bleibt meine Verkaufsanfrage vertraulich?', answer: 'Ja. Ihr Name, der Name der Kanzlei und Ihre Kontaktdaten werden nicht veröffentlicht und dienen nur dem internen Kontakt bei B Solution und LawBridge. Die gesamte Kommunikation mit Interessenten läuft über uns. Erst wenn beide zugestimmt haben, verbinden wir die Kontakte und stellen die Parteien einander vor. Personenbezogene Daten verarbeiten wir nach der DSGVO und geben sie ohne Einwilligung nicht weiter.' },
     ],
   },
   sources: {
@@ -563,7 +563,7 @@ const de: ValuationCopy = {
     items: [
       'Der Rechner ist indikativ und verpflichtet zu nichts. Er rechnet nur in Ihrem Browser.',
       'Wenn Sie eine Kanzlei, ein Team oder Ihre eigene Praxis verkaufen möchten, können Sie sich an uns wenden. Ihr Name, der Name der Kanzlei und Ihre Kontaktdaten werden nicht veröffentlicht; sie dienen nur dem internen Kontakt bei B Solution und LawBridge.',
-      'Die gesamte Kommunikation mit Interessenten läuft in beide Richtungen über uns. Wir verbinden die Kontakte und stellen die Parteien einander erst vor, wenn beide zugestimmt haben. Danach begleiten wir den gesamten Prozess.',
+      'Die gesamte Kommunikation mit Interessenten läuft in beide Richtungen über uns. Erst wenn beide zugestimmt haben, verbinden wir die Kontakte und stellen die Parteien einander vor. Danach begleiten wir Sie durch den gesamten Prozess.',
       'Personenbezogene Daten verarbeiten wir nach der DSGVO und geben sie ohne Einwilligung nicht weiter.',
     ],
   },
@@ -716,7 +716,7 @@ const pl: ValuationCopy = {
       { question: 'Dlaczego część ceny płaci się często później?', answer: 'Klienci wybierają prawnika osobiście i po sprzedaży mogą odejść. Kupujący często uzależniają więc część ceny od utrzymanych przychodów (earn-out) i oczekują, że partner zostanie na czas przekazania.' },
       { question: 'Kto może kupić kancelarię prawną?', answer: 'Decydują o tym przepisy zawodowe danego kraju. W Czechach wspólnikami spółki adwokackiej mogą być tylko adwokaci (czeska ustawa nr 85/1996 Sb., § 15). W Polsce formy wykonywania zawodu i wymogi wobec wspólników określają Prawo o adwokaturze i ustawa o radcach prawnych.' },
       { question: 'Co przygotować przed sprzedażą kancelarii?', answer: 'Rachunki zysków i strat za trzy lata, wynagrodzenie partnera za każdy rok, realne rynkowe wynagrodzenie następcy oraz przychody według klientów, specjalizacji i prawników. Do tego umowy z prawnikami, niezafakturowaną pracę w toku, należności i zobowiązania.' },
-      { question: 'Czy moje zapytanie o sprzedaż pozostanie poufne?', answer: 'Tak. Twoje imię i nazwisko, nazwa kancelarii i dane kontaktowe nie są publikowane i służą wyłącznie do wewnętrznego kontaktu w B Solution i LawBridge. Cała komunikacja z zainteresowanymi przechodzi przez nas, a przedstawiamy strony sobie nawzajem dopiero wtedy, gdy obie się zgodzą. Dane osobowe przetwarzamy zgodnie z RODO i nie udostępniamy ich bez zgody.' },
+      { question: 'Czy moje zapytanie o sprzedaż pozostanie poufne?', answer: 'Tak. Twoje imię i nazwisko, nazwa kancelarii i dane kontaktowe nie są publikowane i służą wyłącznie do wewnętrznego kontaktu w B Solution i LawBridge. Cała komunikacja z zainteresowanymi przechodzi przez nas. Dopiero gdy obie strony się zgodzą, łączymy kontakty i przedstawiamy strony sobie nawzajem. Dane osobowe przetwarzamy zgodnie z RODO i nie udostępniamy ich bez zgody.' },
     ],
   },
   sources: {
@@ -733,7 +733,7 @@ const pl: ValuationCopy = {
     items: [
       'Kalkulator jest orientacyjny i do niczego nie zobowiązuje. Liczy wyłącznie w Twojej przeglądarce.',
       'Jeśli chcesz sprzedać kancelarię, zespół lub własną praktykę, możesz się z nami skontaktować. Twoje imię i nazwisko, nazwa kancelarii i dane kontaktowe nie są publikowane; służą wyłącznie do wewnętrznego kontaktu w B Solution i LawBridge.',
-      'Cała komunikacja z zainteresowanymi przechodzi przez nas, w obu kierunkach. Kontakty łączymy, a przedstawiamy strony sobie nawzajem dopiero wtedy, gdy obie się zgodzą. Następnie wspieramy obie strony na każdym etapie procesu.',
+      'Cała komunikacja z zainteresowanymi przechodzi przez nas, w obu kierunkach. Dopiero gdy obie strony się zgodzą, łączymy kontakty i przedstawiamy strony sobie nawzajem. Następnie przeprowadzimy Cię przez cały proces.',
       'Dane osobowe przetwarzamy zgodnie z RODO i nie udostępniamy ich bez zgody.',
     ],
   },
