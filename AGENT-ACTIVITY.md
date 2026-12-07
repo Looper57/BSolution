@@ -162,3 +162,9 @@ Improve the existing German client route with practical in-house and law-firm br
 ## 2026-11-13 — German client mobile heading wrap
 
 Actual390px production QA caught the new long employer heading overflowing despite desktop checks. Preserve the failure, apply German-only wrapping without changing the wording and extend the existing browser journey with the mobile width regression. See docs/reports/2026-11-13-german-client-mobile-wrap.md. Release and actual mobile confirmation remain required.
+
+## 2026-12-07 — CLAUDE — law firm valuation guide and calculator
+
+Owner brief 7 December 2026: public page “How much is a law firm worth / selling a law firm” with a browser-only calculator (owner earnings × multiple as the main method, revenue × multiple as a cross-check) in en/cs/de/pl at /law-firm-valuation with native copy, WebPage + BreadcrumbList + FAQPage, four-locale hreflang, sitemap entries and a footer link. No real firm is named; multiples are cited to US/UK sources and the page says so. LinkedIn enquiry linking is out of scope. Reviewable PR only; no merge.
+
+INTENT: app/law-firm-valuation, app/cs/law-firm-valuation, app/de/law-firm-valuation, app/pl/law-firm-valuation, components/law-firm-valuation-page.tsx, components/law-firm-valuation-calculator.tsx, lib/law-firm-valuation.ts, lib/law-firm-valuation-copy.ts, lib/sitemap-entries.ts, lib/content-dates.ts, components/footer.tsx, lib/language-context.tsx, tests/unit/law-firm-valuation.test.ts, tests/unit/sitemap.test.ts, tests/e2e/law-firm-valuation.spec.ts, AGENT-ACTIVITY.md

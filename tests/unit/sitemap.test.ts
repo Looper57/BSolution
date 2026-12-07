@@ -18,7 +18,8 @@ describe('sitemap', () => {
   it('contains only unique canonical URLs', () => {
     // 134 + the external legal-jobs listing in four locales (M13.3, 2026-10-29).
     // + the available-lawyers listing in four locales (pilot 2026-11-03).
-    expect(urls).toHaveLength(153)
+    // + the law firm valuation guide in four locales (2026-12-07).
+    expect(urls).toHaveLength(157)
     expect(new Set(urls).size).toBe(urls.length)
   })
 

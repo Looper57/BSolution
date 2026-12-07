@@ -41,6 +41,7 @@ export function contentRevisionDate(urlOrPath: string): string | undefined {
     return '2026-08-22'
   }
   if (/^\/(?:cs\/|de\/|pl\/)?case-studies$/.test(path)) return '2026-12-02'
+  if (/^\/(?:cs\/|de\/|pl\/)?law-firm-valuation$/.test(path)) return '2026-12-07'
   if (['/cs/contact', '/de/contact', '/pl/contact', '/de/about', '/prague-law-firm-opportunity', '/cs/prague-law-firm-opportunity'].includes(path)) return '2026-12-02'
   return employerContentUpdates[path]
 }
