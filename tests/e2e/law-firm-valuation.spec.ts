@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 const pages = [
   { locale: 'en', path: '/law-firm-valuation', h1: 'How much is a law firm worth?', revenue: 'Revenue – Latest year', profit: 'Profit before tax – Latest year', period: 'Latest year only (12 months)', expected: /€3,000,000\s–\s€4,500,000/ },
-  { locale: 'cs', path: '/cs/law-firm-valuation', h1: 'Kolik je advokátní kancelář hodna?', revenue: 'Tržby – Poslední rok', profit: 'Zisk před zdaněním – Poslední rok', period: 'Jen poslední rok (12 měsíců)', expected: /3\s000\s000\sKč\s–\s4\s500\s000\sKč/ },
+  { locale: 'cs', path: '/cs/law-firm-valuation', h1: 'Jaká je hodnota advokátní kanceláře?', revenue: 'Tržby – Poslední rok', profit: 'Zisk před zdaněním – Poslední rok', period: 'Jen poslední rok (12 měsíců)', expected: /3\s000\s000\sKč\s–\s4\s500\s000\sKč/ },
   { locale: 'de', path: '/de/law-firm-valuation', h1: 'Was ist eine Anwaltskanzlei wert?', revenue: 'Umsatz – Letztes Jahr', profit: 'Gewinn vor Steuern – Letztes Jahr', period: 'Nur das letzte Jahr (12 Monate)', expected: /3\.000\.000\s€\s–\s4\.500\.000\s€/ },
   { locale: 'pl', path: '/pl/law-firm-valuation', h1: 'Ile jest warta kancelaria prawna?', revenue: 'Przychody – Ostatni rok', profit: 'Zysk przed opodatkowaniem – Ostatni rok', period: 'Tylko ostatni rok (12 miesięcy)', expected: /3\s000\s000\szł\s–\s4\s500\s000\szł/ },
 ] as const
@@ -58,4 +58,55 @@ for (const [path, revenue, profit] of [['/law-firm-valuation', '10,000,000', '1,
 test('footer links to the valuation guide in the page language', async ({ page }) => {
   await page.goto('/de/contact')
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Kanzleiwert berechnen', exact: true })).toHaveAttribute('href', '/de/law-firm-valuation')
+})
+
+// Discovery follow-up (7 December 2026): the guide is reachable from the
+// services overview in every locale, from each homepage footer and from the
+// Prague law firm opportunity (en, cs), also at a 360 px mobile width.
+const discovery = [
+  { prefix: '', card: 'Law firm valuation', footer: 'Law firm valuation' },
+  { prefix: '/cs', card: 'Hodnota advokátní kanceláře', footer: 'Hodnota advokátní kanceláře' },
+  { prefix: '/de', card: 'Kanzleiwert berechnen', footer: 'Kanzleiwert berechnen' },
+  { prefix: '/pl', card: 'Wycena kancelarii prawnej', footer: 'Wycena kancelarii prawnej' },
+] as const
+
+for (const item of discovery) {
+  test(`${item.prefix || '/'}: services overview and homepage footer link to the valuation guide`, async ({ page }) => {
+    const target = `${item.prefix}/law-firm-valuation`
+    await page.goto(`${item.prefix}/services`)
+    const card = page.getByTestId('services-valuation-card')
+    await expect(card).toHaveAttribute('href', target)
+    await expect(card.getByRole('heading', { name: item.card, exact: true })).toBeVisible()
+    await page.goto(item.prefix || '/')
+    await expect(page.locator('footer').getByTestId('footer-valuation-link')).toHaveAttribute('href', target)
+    await expect(page.locator('footer').getByTestId('footer-valuation-link')).toHaveText(item.footer)
+  })
+}
+
+for (const item of [
+  { path: '/prague-law-firm-opportunity', prompt: 'Considering selling your firm or moving your team?', action: 'Calculate an indicative value →', target: '/law-firm-valuation' },
+  { path: '/cs/prague-law-firm-opportunity', prompt: 'Zvažujete prodej kanceláře nebo přechod týmu?', action: 'Spočítejte si orientační hodnotu →', target: '/cs/law-firm-valuation' },
+] as const) {
+  test(`${item.path}: prompts sellers to calculate an indicative value, without overflow at 360 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 })
+    await page.goto(item.path)
+    const prompt = page.getByTestId('opportunity-valuation-prompt')
+    await expect(prompt.getByRole('heading', { name: item.prompt, exact: true })).toBeVisible()
+    const link = prompt.getByRole('link', { name: item.action, exact: true })
+    await expect(link).toHaveAttribute('href', item.target)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+    await page.getByRole('button', { name: 'Toggle menu' }).click()
+    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+    await page.getByRole('button', { name: 'Toggle menu' }).click()
+    await link.click()
+    await expect(page).toHaveURL(new RegExp(`${item.target}$`))
+  })
+}
+
+test('services overview card fits a 360 px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('/de/services')
+  await expect(page.getByTestId('services-valuation-card')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
