@@ -27,6 +27,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.positions': 'Opportunities',
     'nav.legalJobs': 'Legal jobs in Europe',
     'nav.availableLawyers': 'Available lawyers',
+    'nav.lawFirmValuation': 'Law firm valuation',
     'nav.contact': 'Contact',
     'nav.cta': 'Get in Touch',
     
@@ -209,6 +210,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.positions': 'Příležitosti',
     'nav.legalJobs': 'Právnické pozice',
     'nav.availableLawyers': 'Dostupní právníci',
+    'nav.lawFirmValuation': 'Hodnota advokátní kanceláře',
     'nav.contact': 'Kontakt',
     'nav.cta': 'Kontaktujte nás',
     
@@ -391,6 +393,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.positions': 'Stellenangebote',
     'nav.legalJobs': 'Jobs für Juristen',
     'nav.availableLawyers': 'Verfügbare Juristen',
+    'nav.lawFirmValuation': 'Kanzleiwert berechnen',
     'nav.contact': 'Kontakt',
     'nav.cta': 'Kontakt aufnehmen',
     
@@ -573,6 +576,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.positions': 'Oferty pracy',
     'nav.legalJobs': 'Praca dla prawników',
     'nav.availableLawyers': 'Dostępni prawnicy',
+    'nav.lawFirmValuation': 'Wycena kancelarii prawnej',
     'nav.contact': 'Kontakt',
     'nav.cta': 'Skontaktuj się',
     

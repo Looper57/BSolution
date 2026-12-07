@@ -25,6 +25,7 @@ export function Footer() {
       { href: '/clients', label: 'nav.clients' },
       { href: '/candidates', label: 'nav.candidates' },
       { href: '/available-lawyers', label: 'nav.availableLawyers' },
+      { href: '/law-firm-valuation', label: 'nav.lawFirmValuation' },
     ]
   }
 
