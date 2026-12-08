@@ -156,7 +156,7 @@ export const positionsCopy: Record<Locale, PositionsCopy> = {
     legalJobsLink: 'Zobacz otwarte oferty pracy dla prawników u pracodawców w Europie i ZEA',
     allPositions: 'Wszystkie stanowiska',
     openUntil: (date) => `Ogłoszenie ważne do ${date}`,
-    employerConfidential: 'Pracodawca pozostaje poufny',
+    employerConfidential: 'Nazwa pracodawcy pozostaje poufna',
     interest: 'Jestem zainteresowany/a tym stanowiskiem',
     otherVersions: 'To ogłoszenie w innych językach',
     dateLocale: 'pl-PL',

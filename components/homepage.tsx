@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { lawFirmValuationHref, valuationDiscoveryCopy } from '@/lib/law-firm-valuation-discovery'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { legalPath } from '@/lib/routes'
 import { AuthorityProof } from '@/components/authority-proof'
@@ -748,6 +749,7 @@ function FooterLocalized({ lang, langPrefix }: { lang: Lang, langPrefix: string 
               <Link href={`${langPrefix}/about`} className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">About</Link>
               <Link href={`${langPrefix}/clients`} className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">Clients</Link>
               <Link href={`${langPrefix}/candidates`} className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">Candidates</Link>
+              <Link href={lawFirmValuationHref(lang)} data-testid="footer-valuation-link" className="block text-white/40 hover:text-white/70 text-[14px] transition-colors">{valuationDiscoveryCopy[lang].title}</Link>
             </nav>
           </div>
           

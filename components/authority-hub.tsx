@@ -9,6 +9,7 @@ import { UI } from '@/lib/i18n/ui'
 import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n/config'
 import { buildCollectionPageSchema, serializeJsonLd } from '@/lib/structured-data'
 import type { Entity, EntityKind } from '@/lib/content/types'
+import { lawFirmValuationHref, valuationDiscoveryCopy } from '@/lib/law-firm-valuation-discovery'
 
 const hubCopy: Record<Locale, Record<EntityKind, { title: string; intro: string }>> = {
   en: {
@@ -45,6 +46,18 @@ const hubCopy: Record<Locale, Record<EntityKind, { title: string; intro: string 
   },
 }
 
+// The valuation guide is a tool, not a service entity: it is shown in the
+// services overview of every locale but kept out of the CollectionPage list.
+function ValuationCard({ locale }: { locale: Locale }) {
+  const copy = valuationDiscoveryCopy[locale]
+  return (
+    <Link href={lawFirmValuationHref(locale)} data-testid="services-valuation-card" className="group flex min-h-64 flex-col justify-between border border-gold/60 bg-card p-8 transition-colors hover:border-gold">
+      <div><p className="text-xs font-medium uppercase tracking-widest text-gold">{copy.eyebrow}</p><h2 className="mt-5 text-2xl text-card-foreground">{copy.title}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{copy.summary}</p></div>
+      <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground">{copy.action}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+    </Link>
+  )
+}
+
 export function AuthorityHub({ locale, kind, path, entities, supplement }: { locale: Locale; kind: EntityKind; path: string; entities: Entity[]; supplement?: React.ReactNode }) {
   const copy = hubCopy[locale][kind]
   const ui = UI[locale]
@@ -76,6 +89,7 @@ export function AuthorityHub({ locale, kind, path, entities, supplement }: { loc
                   </Link>
                 )
               })}
+              {kind === 'service' && <ValuationCard locale={locale} />}
             </div>
           </div>
         </section>
