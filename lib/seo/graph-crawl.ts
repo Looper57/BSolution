@@ -36,6 +36,14 @@ const NAVIGABLE_FALLBACK_HUB_PATHS: readonly string[] = [
   ...productionAuthorityPages.map((page) => page.basePath),
 ]
 
+// A published position (LawBridge console feed) in a locale without a
+// confirmed version shows the original under a native language label
+// ("Listing in Czech"), noindex with a canonical to the original's page
+// (owner, 2026-12-07). The listing in that locale links to it so a visitor
+// stays in their language for the surrounding UI; it is a documented,
+// navigable fallback, never a sitemap entry.
+const NAVIGABLE_FALLBACK_PREFIXES: readonly string[] = ['/positions/open/']
+
 // Every authoritative sitemap URL must have at least one crawlable HTML
 // <a href> pointing to it from another inventory page — sitemap presence
 // alone does not make a page reachable by an ordinary crawl, and Ahrefs
@@ -492,7 +500,7 @@ export async function runGraphCrawl(options: { baseUrl: string; concurrency?: nu
     }
     const pathname = new URL(link).pathname
     const withoutLocale = LOCALES.reduce<string>((p, l) => (p === `/${l}` || p.startsWith(`/${l}/`) ? p.slice(`/${l}`.length) || '/' : p), pathname)
-    const isNavigableFallbackHub = NAVIGABLE_FALLBACK_HUB_PATHS.includes(withoutLocale)
+    const isNavigableFallbackHub = NAVIGABLE_FALLBACK_HUB_PATHS.includes(withoutLocale) || NAVIGABLE_FALLBACK_PREFIXES.some((prefix) => withoutLocale.startsWith(prefix))
     if (!isNavigableFallbackHub) {
       findings.invalidInternalLinks.push({ url: link, detail: 'internal link targets a noindex page with no documented navigable purpose' })
     }

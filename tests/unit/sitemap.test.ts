@@ -150,4 +150,26 @@ describe('employer discovery independent of external feeds', () => {
       }
     } finally { vi.unstubAllGlobals() }
   })
+
+  it('lists an open position only in the locales with a real version, each with the same hreflang cluster', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.includes('/positions?')) return new Response(JSON.stringify({ positions: [
+        { id: 321, title: 'Advokát – M&A', description: 'Hledáme advokáta.', city: 'Praha', country: 'Czech Republic', employer: '', validThrough: '2099-12-31T23:59:59Z', postedAt: '2026-11-11T05:23:02.93', sourceLocale: 'cs', translations: { de: { title: 'Rechtsanwalt – M&A', description: 'Wir suchen einen Rechtsanwalt.' } } },
+        { id: 654, title: 'Koncipient', description: 'Hledáme koncipienta v Brně.', city: 'Brno', country: 'Czech Republic', employer: '', validThrough: '2099-12-31T23:59:59Z', postedAt: null },
+      ] }))
+      return new Response(JSON.stringify({ jobs: [] }))
+    }))
+    try {
+      const open = (await sitemap()).filter(entry => entry.url.includes('/positions/open/'))
+      const base = 'https://www.bsolution.eu'
+      expect(open.map(entry => entry.url).sort()).toEqual([
+        `${base}/cs/positions/open/321-advokat-m-a`,
+        `${base}/cs/positions/open/654-koncipient`,
+        `${base}/de/positions/open/321-advokat-m-a`,
+      ])
+      const cluster = { cs: `${base}/cs/positions/open/321-advokat-m-a`, de: `${base}/de/positions/open/321-advokat-m-a`, 'x-default': `${base}/cs/positions/open/321-advokat-m-a` }
+      for (const entry of open.filter(entry => entry.url.includes('/321-'))) expect(entry.alternates?.languages).toEqual(cluster)
+    } finally { vi.unstubAllGlobals() }
+  })
 })
+

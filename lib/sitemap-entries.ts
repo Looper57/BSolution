@@ -4,7 +4,7 @@ import { dachSlugs } from '@/lib/dach-employers'
 import { sitemapDate } from '@/lib/sitemap-date'
 import { publishedEditorialDates } from '@/lib/editorial/registry'
 import { jobsData } from '@/lib/jobs-data'
-import { getLivePositions, livePositionPath } from '@/lib/live-positions'
+import { getLivePositions, livePositionSeo, positionLocales } from '@/lib/live-positions'
 import { getLegalJobs, legalJobPath, legalJobsCountryPath, legalJobsPath } from '@/lib/legal-jobs'
 import { AVAILABLE_LAWYERS, availableLawyersPath } from '@/lib/available-lawyers'
 import { pragueOpportunityPath } from '@/lib/prague-law-firm-opportunity'
@@ -146,15 +146,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return entry
     })
   )
-  // Positions published for bsolution.eu in the LawBridge console (M4);
-  // English-only URLs, the text is as entered, and they leave the sitemap
-  // when the shared feed withdraws them or their validity expires.
-  const openPositionPages = (await getLivePositions({ required: true })).map((position) => ({
-    url: `${SITE_URL}${livePositionPath(position)}`,
-    lastModified: sitemapDate(position.postedAt),
-    changeFrequency: 'daily' as const,
-    priority: 0.8,
-  }))
+  // Positions published for bsolution.eu in the LawBridge console (M4):
+  // one entry per locale with a real version (the original or a translation
+  // confirmed in the console, owner 2026-12-07), hreflang among those only.
+  // A locale that shows the original under a language label is noindex and
+  // stays out. They leave the sitemap when the shared feed withdraws them or
+  // their validity expires.
+  const openPositionPages = (await getLivePositions({ required: true })).flatMap((position) =>
+    positionLocales(position).map((locale) => {
+      const seo = livePositionSeo(position, locale)
+      return {
+        url: seo.canonical,
+        lastModified: sitemapDate(position.postedAt),
+        changeFrequency: 'daily' as const,
+        priority: 0.8,
+        alternates: { languages: seo.languages ?? {} },
+      }
+    })
+  )
 
   // External legal positions (M13.3): the listing and every market page
   // that has adverts, in all locales; each advert's English page (a closed

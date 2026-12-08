@@ -105,6 +105,11 @@ jobs:
       - name: Browser smoke tests
         run: pnpm test:e2e
 
+      # Published positions in every site language (owner 2026-12-07)
+      # against a local fixture feed with the new and the old feed shape.
+      - name: Published positions language browser tests
+        run: pnpm exec playwright test --config playwright.positions.config.ts
+
       - name: Upload responsive hero proof
         uses: actions/upload-artifact@v6
         with:
@@ -147,5 +152,6 @@ jobs:
             test-results/
             test-results-challenge/
             test-results-calendar/
+            test-results-positions/
           if-no-files-found: ignore
           retention-days: 7
