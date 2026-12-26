@@ -36,6 +36,19 @@ function Content({ slug, locale }: { slug: DachSlug; locale: DachLocale }) {
           <a href="#contact-form" onClick={() => setRole(dachCopy[slug].en.roles[index].title)} className="mt-6 inline-block py-2 font-medium text-navy underline underline-offset-4">{de ? 'Diese Rolle anfragen' : 'Enquire about this role'} →</a>
         </article>)}</div>
       </div></section>
+      {copy.example && (
+        <section className="bg-cream px-6 py-12 lg:px-16" aria-labelledby="hiring-example">
+          <div className={block}>
+            <h2 id="hiring-example" className="max-w-3xl font-serif text-3xl text-navy">{copy.example.title}</h2>
+            {copy.example.paragraphs.map(paragraph => (
+              <p key={paragraph} className="mt-5 max-w-3xl leading-relaxed text-gray-600">{paragraph}</p>
+            ))}
+            <a href="#contact-form" className="mt-6 inline-block py-2 font-medium text-navy underline underline-offset-4">
+              Discuss your first legal hire in Germany →
+            </a>
+          </div>
+        </section>
+      )}
       <section className="bg-cream px-6 py-16 lg:px-16"><div className={block}>
         <h2 className="font-serif text-3xl text-navy">{de ? 'Suchanlässe und Anforderungen' : 'Hiring situations and the questions to resolve'}</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">{copy.situations.map(item => <article key={item.title}><h3 className="font-serif text-2xl text-navy">{item.title}</h3><p className="mt-4 leading-relaxed text-gray-600">{item.text}</p></article>)}</div>

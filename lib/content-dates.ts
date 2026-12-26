@@ -11,6 +11,7 @@ export const employerContentUpdates: Readonly<Record<string, string>> = {
   '/for-companies': '2026-11-14',
   '/hire-legal-leader': '2026-11-14',
   '/law-firm-recruitment': '2026-12-02',
+  '/hire-in-house-counsel-germany': '2026-12-26',
   '/hire-in-house-counsel': '2026-12-02',
   '/de/hire-in-house-counsel': '2026-12-02',
   '/legal-recruitment-europe': '2026-12-02',

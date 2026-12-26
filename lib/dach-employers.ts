@@ -6,7 +6,7 @@ export const dachSlugs = ['hire-in-house-counsel-germany', 'hire-in-house-counse
 export type DachSlug = typeof dachSlugs[number]
 export type DachLocale = 'en' | 'de'
 type Section = { title: string; text: string }
-type Copy = { title: string; description: string; h1: string; intro: string; scope: string; roles: Section[]; situations: Section[]; brief: string[]; faqs: Section[] }
+type Copy = { example?: { title: string; paragraphs: string[] }; title: string; description: string; h1: string; intro: string; scope: string; roles: Section[]; situations: Section[]; brief: string[]; faqs: Section[] }
 export function isDachPath(path: string): boolean { return dachSlugs.some(slug => path === `/${slug}`) }
 export function dachHref(slug: DachSlug, locale: Locale): string { return `${locale === 'de' ? '/de' : ''}/${slug}` }
 
@@ -14,6 +14,15 @@ export const dachCopy: Record<DachSlug, Record<DachLocale, Copy>> = {
   'hire-in-house-counsel-germany': {
     en: {
       title: 'Hire Legal Counsel in Germany | In-House Recruitment',
+      example: {
+        title: 'Your first legal hire in Germany: Legal Counsel or Head of Legal?',
+        paragraphs: [
+          'A German sales team needs someone to negotiate customer contracts in German. Group Legal in London wants to keep control of exceptions to its standard terms. Should the first lawyer in Germany be a Legal Counsel or a Head of Legal?',
+          'Start with three recent matters. For each one, identify who negotiated the terms, who could approve a departure from policy and where the decision stalled. If the main need is to negotiate agreements within agreed limits, the search can focus on a commercially experienced Legal Counsel. If the new hire will also set those limits, advise the managing director and manage external counsel, consider a Head of Legal brief.',
+          'For an interview, use a fictional contract with a disputed liability cap. Ask the candidate to explain the issue to the German sales lead and give headquarters a short recommendation in English. This tests the work you need in both languages.',
+          'To discuss the search with B Solution, outline the location, reporting line and decisions the lawyer will own. Leave client names and confidential contracts out of the initial enquiry.',
+        ],
+      },
       description: 'Hire a Legal Counsel, first in-house lawyer, Head of Legal or General Counsel in Germany. Discuss the role, languages and regional remit with B Solution.',
       h1: 'Hire in-house legal counsel in Germany',
       intro: 'Your German business needs a lawyer who can turn legal advice into decisions. B Solution helps employers define and recruit for Legal Counsel, Senior Legal Counsel, Head of Legal and General Counsel roles, including the first legal hire in a growing company.',

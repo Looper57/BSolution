@@ -33,7 +33,9 @@ for (const slug of dachSlugs) describe(slug, () => {
     expect(graph[0]).toMatchObject({ name: dachCopy[slug][locale].h1, inLanguage: locale, url: entry?.url })
     expect(graph[1]).toMatchObject({ '@type': 'Service', areaServed: [{ '@type': 'Country', name: slug.endsWith('germany') ? 'Germany' : 'Austria' }] })
     expect(JSON.stringify(graph)).not.toContain('PostalAddress')
-    expect(entry?.lastModified).toBe('2026-12-02')
+    const revised = slug === 'hire-in-house-counsel-germany' && locale === 'en'
+    expect(entry?.lastModified).toBe(revised ? '2026-12-26' : '2026-12-02')
+    if (revised) expect(graph[0]).toMatchObject({ dateModified: entry?.lastModified })
   })
   it('uses the real English page for unsupported languages and rejects arbitrary role context', () => {
     expect(dachHref(slug, 'cs')).toBe(dachHref(slug, 'en'))
