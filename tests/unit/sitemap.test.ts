@@ -94,6 +94,7 @@ describe('employer discovery independent of external feeds', () => {
         'https://www.bsolution.eu/de/practice-areas/general-counsel',
         'https://www.bsolution.eu/de/services/legal-executive-search',
         'https://www.bsolution.eu/for-companies',
+        'https://www.bsolution.eu/hire-in-house-counsel-germany',
         'https://www.bsolution.eu/hire-legal-leader',
         'https://www.bsolution.eu/legal-recruitment-dubai',
         'https://www.bsolution.eu/locations/united-kingdom',
@@ -116,7 +117,7 @@ describe('employer discovery independent of external feeds', () => {
         'https://www.bsolution.eu/practice-areas/general-counsel',
       ])
       expect(xml.match(/<lastmod>2026-11-14<\/lastmod>/g)).toHaveLength(7)
-      expect(employers.filter(entry => entry.lastModified === '2026-12-02')).toHaveLength(22)
+      expect(employers.filter(entry => entry.lastModified === '2026-12-02')).toHaveLength(21)
       expect(employers.filter(entry => entry.lastModified === '2026-08-22')).toHaveLength(4)
       expect(xml).not.toContain('<lastmod>2026-11-12</lastmod>')
       expect(fetch).not.toHaveBeenCalled()
